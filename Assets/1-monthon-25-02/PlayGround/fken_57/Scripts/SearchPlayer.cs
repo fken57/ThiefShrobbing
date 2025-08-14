@@ -3,19 +3,28 @@ using UnityEngine;
 
 public class SearchPlayer : MonoBehaviour
 {
-    [SerializeField] Transform playerTransform;
+    private Transform playerTransform;
     [SerializeField] Transform searchTransform;
     [SerializeField] float radianMax = 70f;
     [SerializeField] float searchDistance = 10f; // レイキャストの射程距離
-    [SerializeField] float intervalTime = 3f;
 
     void Start()
     {
-        InvokeRepeating(nameof(SeekingEnemy), 0f, intervalTime);
+
     }
 
-    void SeekingEnemy()
+    public bool SeekingEnemy()
     {
+        GameObject playerObject = GameObject.FindWithTag("Player");
+        if (playerObject != null)
+        {
+            playerTransform = playerObject.transform;
+        }
+        else
+        {
+            Debug.LogError("Playerオブジェクトが見つかりません。タグが正しく設定されているか確認してください。");
+            return false;
+        }
         // プレイヤーからサーチ地点への方向ベクトルを計算
         Vector2 searchDirection = (playerTransform.position - searchTransform.position).normalized;
 
@@ -29,10 +38,10 @@ public class SearchPlayer : MonoBehaviour
             // 障害物レイヤーを設定
             // "Obstacle"という名前のレイヤーのIDを取得
             int obstacleLayer = LayerMask.GetMask("Obstacle");
-            
+
             // レイキャストを飛ばし、障害物に当たったかどうかを判定
             RaycastHit2D hit = Physics2D.Raycast(searchTransform.position, searchDirection, searchDistance, obstacleLayer);
-            
+
             // プレイヤーレイヤーを設定
             int playerLayer = LayerMask.GetMask("Player");
 
@@ -41,21 +50,28 @@ public class SearchPlayer : MonoBehaviour
             {
                 // 次にプレイヤーレイヤーのみを対象にレイキャスト
                 RaycastHit2D playerHit = Physics2D.Raycast(searchTransform.position, searchDirection, searchDistance, playerLayer);
-                
+
                 if (playerHit.collider != null)
                 {
                     Debug.Log("プレイヤーが検知されました");
+                    return true;
                 }
                 else
                 {
                     Debug.Log("射程圏外");
+                    return false;
                 }
             }
             else
             {
                 // レイキャストが障害物に当たった場合
                 Debug.Log("障害物に遮られています");
+                return false;
             }
+        }
+        else
+        {
+            return false;
         }
     }
 }
