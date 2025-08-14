@@ -225,7 +225,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d207dcf743ae2fc469afb62c7a8989dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerTransform: {fileID: 0}
   searchTransform: {fileID: 3159318786016606014}
   radianMax: 70
   searchDistance: 10
@@ -287,7 +286,7 @@ GameObject:
   - component: {fileID: 4906075845305871627}
   - component: {fileID: 474152638917263538}
   - component: {fileID: 8109672518084878303}
-  - component: {fileID: 1711068992540040635}
+  - component: {fileID: 8794265059848955403}
   m_Layer: 0
   m_Name: EnemyBase
   m_TagString: Untagged
@@ -402,7 +401,7 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!114 &1711068992540040635
+--- !u!114 &8794265059848955403
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

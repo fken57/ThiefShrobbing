@@ -87,6 +87,53 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &3893921637689818400
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8122938235290822495}
+  - component: {fileID: 6334988722305518861}
+  m_Layer: 0
+  m_Name: EnemyMover
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8122938235290822495
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3893921637689818400}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8886906012080829128}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6334988722305518861
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3893921637689818400}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c13bdde2f75f384185fda987f767661, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  moveSpeed: 1
+  tileSize: 1
+  rb2D: {fileID: 1066907116828805751}
 --- !u!1 &7070236525671708122
 GameObject:
   m_ObjectHideFlags: 0
@@ -183,7 +230,7 @@ MonoBehaviour:
   isLookingPlayer: 0
   intervalTime: 2
   bfs: {fileID: 2810978171946414430}
-  mover: {fileID: 51398989875652945}
+  mover: {fileID: 6334988722305518861}
 --- !u!1 &7714116982320114746
 GameObject:
   m_ObjectHideFlags: 0
@@ -284,7 +331,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d207dcf743ae2fc469afb62c7a8989dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerTransform: {fileID: 0}
   searchTransform: {fileID: 407216750290099608}
   radianMax: 70
   searchDistance: 10
@@ -371,12 +417,11 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8886906012080829128}
-  - component: {fileID: 51398989875652945}
   - component: {fileID: 4314377821848092740}
   - component: {fileID: 1066907116828805751}
   - component: {fileID: 8938919002374345437}
   m_Layer: 0
-  m_Name: HoldEnemyBase
+  m_Name: TrapEnemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -399,23 +444,9 @@ Transform:
   - {fileID: 4546820518887730807}
   - {fileID: 4249183467297794705}
   - {fileID: 1219755726717191900}
+  - {fileID: 8122938235290822495}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &51398989875652945
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8981256713035744231}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8c13bdde2f75f384185fda987f767661, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  moveSpeed: 1
-  tileSize: 1
-  rb2D: {fileID: 1066907116828805751}
 --- !u!61 &4314377821848092740
 BoxCollider2D:
   m_ObjectHideFlags: 0

@@ -2,7 +2,7 @@ using UnityEngine;
 
 public interface IDamageble
 {
-    void AddDamage(float damage);
+    void AddDamage(int damage);
 }
 
 public interface IChessable
