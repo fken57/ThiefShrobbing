@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3411114197991007298}
   - component: {fileID: 8730341527443661844}
   - component: {fileID: 2166163380307813515}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Obstacle
   m_TagString: Obstacle
   m_Icon: {fileID: 0}

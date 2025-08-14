@@ -186,6 +186,7 @@ GameObject:
   m_Component:
   - component: {fileID: 986935703}
   - component: {fileID: 986935704}
+  - component: {fileID: 986935705}
   m_Layer: 0
   m_Name: LaySearch
   m_TagString: Untagged
@@ -263,6 +264,23 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &986935705
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 986935702}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d207dcf743ae2fc469afb62c7a8989dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerTransform: {fileID: 1576817702}
+  searchTransform: {fileID: 986935703}
+  radianMax: 70
+  searchDistance: 10
+  intervalTime: 3
 --- !u!1001 &992543724
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -531,6 +549,11 @@ MonoBehaviour:
     m_MipBias: 0
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
+--- !u!4 &1576817702 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1611212509704540610, guid: 53300832453664882a1849a23a4a59e2, type: 3}
+  m_PrefabInstance: {fileID: 992543724}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1768276073
 PrefabInstance:
   m_ObjectHideFlags: 0
