@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class PlayerView : MonoBehaviour
+public class TreasureBase : MonoBehaviour
 {
     [SerializeField] float openingTime;
     [SerializeField] int value;
