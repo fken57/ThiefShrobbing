@@ -9,3 +9,8 @@ public interface IChessable
 {
     void Search();
 }
+
+public interface Itrapble
+{
+    void SettingTrap();
+}

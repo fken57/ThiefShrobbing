@@ -419,7 +419,7 @@ GameObject:
   - component: {fileID: 8886906012080829128}
   - component: {fileID: 4314377821848092740}
   - component: {fileID: 1066907116828805751}
-  - component: {fileID: 8938919002374345437}
+  - component: {fileID: 5712840683181059206}
   m_Layer: 0
   m_Name: TrapEnemy
   m_TagString: Untagged
@@ -520,7 +520,7 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!114 &8938919002374345437
+--- !u!114 &5712840683181059206
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -529,9 +529,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 8981256713035744231}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ec0583774565b814e8536e36ee789f2d, type: 3}
+  m_Script: {fileID: 11500000, guid: d7eb02efa0f418c4d8fb73eedaf53ea1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gridManager: {fileID: 259149284417189809}
-  searchPlayer: {fileID: 8311664044923430919}
-  intervalTime: 10
+  maxTrap: 3
+  trapGeneTime: 10
+  trap: {fileID: 0}
+  trapEnemyTransform: {fileID: 8886906012080829128}
