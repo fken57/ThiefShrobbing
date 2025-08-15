@@ -1,9 +1,9 @@
 using UnityEngine;
 
-public class PlayerView : MonoBehaviour
+public class TreasureBase : MonoBehaviour
 {
     [SerializeField] float openingTime;
-    [SerializeField] float value;
+    [SerializeField] int value;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -21,7 +21,7 @@ public class PlayerView : MonoBehaviour
     {
         return openingTime;
     }
-    public float GetValue()
+    public int GetValue()
     {
         return value;
     }
