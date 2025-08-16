@@ -89,7 +89,10 @@ PrefabInstance:
     - {fileID: 2604420105312315971, guid: b27a1f09601895049b2b4630f702e441, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6263598816514822698, guid: b27a1f09601895049b2b4630f702e441, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4115059673768086479}
   m_SourcePrefab: {fileID: 100100000, guid: b27a1f09601895049b2b4630f702e441, type: 3}
 --- !u!4 &3368949238410461052 stripped
 Transform:
@@ -101,6 +104,19 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6263598816514822698, guid: b27a1f09601895049b2b4630f702e441, type: 3}
   m_PrefabInstance: {fileID: 350613698669886191}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4115059673768086479
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5922625748609722565}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ac14bec308381040a147d816010511c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  trapEnemyBase: {fileID: 2273545205160549489}
 --- !u!1001 &5820153768759210231
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -162,6 +178,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a21be5343f2d6b34d939a75e598a30c8, type: 3}
+--- !u!114 &2273545205160549489 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5712840683181059206, guid: a21be5343f2d6b34d939a75e598a30c8, type: 3}
+  m_PrefabInstance: {fileID: 5820153768759210231}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7eb02efa0f418c4d8fb73eedaf53ea1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &3139561903481111103 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8886906012080829128, guid: a21be5343f2d6b34d939a75e598a30c8, type: 3}

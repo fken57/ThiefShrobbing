@@ -31,8 +31,8 @@ public class TrapEnemyBase : MonoBehaviour, IDamageble
         }
     }
 
-    public void AddDamage(trapDamage)
+    public void AddDamage(int trapDamage)
     {
-        Debug.Log("敵に"+trapDamage+"ダメージ")；
+        Debug.Log("敵に" + trapDamage + "ダメージ");
     }
 }

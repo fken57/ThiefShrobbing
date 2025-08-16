@@ -10,7 +10,9 @@ public class TrapManager : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            
+            trapEnemyBase.AddDamage(trapEnemyBase.trapDamage);
+            Destroy(this.gameObject);
+            trapEnemyBase.trapSettingAmount-=1;
         }
     }
 }
