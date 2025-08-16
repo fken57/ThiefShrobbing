@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5303397532974658067}
   - component: {fileID: 6061033090796774969}
   - component: {fileID: 4526307349259690734}
-  - component: {fileID: 4329930991124438366}
+  - component: {fileID: 9151295527583306396}
   m_Layer: 0
   m_Name: GunEnemy
   m_TagString: Untagged
@@ -127,7 +127,7 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!114 &4329930991124438366
+--- !u!114 &9151295527583306396
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -136,12 +136,17 @@ MonoBehaviour:
   m_GameObject: {fileID: 492335229436314713}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ec0583774565b814e8536e36ee789f2d, type: 3}
+  m_Script: {fileID: 11500000, guid: 205e0ec29beac0e4ab04d50717dd0704, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   gridManager: {fileID: 8670984019668676275}
   searchPlayer: {fileID: 4884656128729780650}
-  intervalTime: 10
+  intervalTime: 4
+  shootDamage: 100
+  shootInterval: 6
+  ballSpeed: 2
+  bullet: {fileID: 0}
+  bulletOutTransform: {fileID: 9083955296008206051}
 --- !u!1 &1757029936113234650
 GameObject:
   m_ObjectHideFlags: 0

@@ -97,7 +97,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3034661123893593491}
   - component: {fileID: 1093834631879879168}
-  - component: {fileID: 2604420105312315971}
+  - component: {fileID: 4489486365235013545}
   m_Layer: 0
   m_Name: Trap
   m_TagString: Untagged
@@ -167,7 +167,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &2604420105312315971
+--- !u!114 &4489486365235013545
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -176,10 +176,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 6263598816514822698}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d7eb02efa0f418c4d8fb73eedaf53ea1, type: 3}
+  m_Script: {fileID: 11500000, guid: 8ac14bec308381040a147d816010511c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxTrap: 3
-  trapGeneTime: 10
-  trap: {fileID: 0}
-  trapEnemyTransform: {fileID: 0}
+  trapEnemyBase: {fileID: 0}
