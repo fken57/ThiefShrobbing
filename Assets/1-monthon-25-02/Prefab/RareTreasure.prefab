@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3950027684910270444}
   - component: {fileID: 7606712443871270050}
   - component: {fileID: 6420604868887627956}
-  m_Layer: 8
+  m_Layer: 9
   m_Name: RareTreasure
   m_TagString: Untagged
   m_Icon: {fileID: 0}
