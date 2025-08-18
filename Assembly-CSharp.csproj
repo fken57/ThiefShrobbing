@@ -48,11 +48,24 @@
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.0.51f1\Editor\Data\Tools\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Assets\1-monthon-25-02\PlayGround\Fujitake\Scripts\GameSceneUIManeger.cs" />
-    <Compile Include="Assets\1-monthon-25-02\PlayGround\aspara\scripts-aspara\PlayerView.cs" />
+    <Compile Include="Assets\1-monthon-25-02\PlayGround\aspara\scripts-aspara\PlayerXController.cs" />
+    <Compile Include="Assets\1-monthon-25-02\Scripts\CheckerboardGenerator.cs" />
+    <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\IDamageble.cs" />
+    <Compile Include="Assets\1-monthon-25-02\PlayGround\aspara\scripts-aspara\TreasureBase.cs" />
+    <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\GridManager.cs" />
+    <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\EnemyBase.cs" />
     <Compile Include="Assets\1-monthon-25-02\Scripts\PlayerMoveController.cs" />
+    <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\SearchPlayer.cs" />
+    <Compile Include="Assets\1-monthon-25-02\PlayGround\aspara\scripts-aspara\XTriggerRotate.cs" />
+    <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\SearchRotation.cs" />
+    <Compile Include="Assets\1-monthon-25-02\PlayGround\Fujitake\Scripts\UIManager.cs" />
+    <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\EnemyMover.cs" />
     <Compile Include="Assets\AutoSave\AutoSave.cs" />
-    <Compile Include="Assets\1-monthon-25-02\PlayGround\Fujitake\Scripts\EscUIManeger.cs" />
+    <Compile Include="Assets\1-monthon-25-02\PlayGround\aspara\scripts-aspara\LegendTreasure.cs" />
+    <Compile Include="Assets\1-monthon-25-02\PlayGround\aspara\scripts-aspara\CommonTreasure.cs" />
+    <Compile Include="Assets\1-monthon-25-02\PlayGround\aspara\scripts-aspara\RareTreasure.cs" />
+    <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\BfsPathfinding.cs" />
+    <Compile Include="Assets\1-monthon-25-02\PlayGround\aspara\scripts-aspara\UnCommonTreasure.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
