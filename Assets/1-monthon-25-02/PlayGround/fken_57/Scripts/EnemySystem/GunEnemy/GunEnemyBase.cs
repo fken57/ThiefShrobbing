@@ -5,6 +5,7 @@ public class GunEnemyBase : ChaseEnemyBase, IDamageble, IShootble
     public int shootDamage = 100;
     [SerializeField] float shootInterval = 6f;
     [SerializeField] float ballSpeed = 2f;
+    [SerializeField] float bulletDistraction = 2f;
     [SerializeField] GameObject bullet;
     [SerializeField] Transform bulletOutTransform;
     private Transform playerTransform;
@@ -21,14 +22,29 @@ public class GunEnemyBase : ChaseEnemyBase, IDamageble, IShootble
         _Timer += Time.deltaTime;
         if (_Timer >= shootInterval)
         {
-             _Timer = 0;
+            _Timer = 0;
             if (gridManager.isLookingPlayer)
             {
-                LaunchGunfire(bullet);
+                if (bullet != null)
+                {
+                    Debug.Log($"[DEBUG] {gameObject.name}: bullet is set. bullet name: {bullet.name}, bulletOutTransform: {(bulletOutTransform != null ? bulletOutTransform.name : "null")}");
+                    LaunchGunfire(bullet);
+                }
+                else
+                {
+                    Debug.LogError($"[DEBUG] {gameObject.name}: bullet is NULL! Inspector設定を確認してください。\n" +
+                                $"[DEBUG] bulletOutTransform: {(bulletOutTransform != null ? bulletOutTransform.name : "null")}\n" +
+                                $"[DEBUG] gridManager: {(gridManager != null ? gridManager.name : "null")}\n" +
+                                $"[DEBUG] Scene: {UnityEngine.SceneManagement.SceneManager.GetActiveScene().name}\n" +
+                                $"[DEBUG] InstanceID: {gameObject.GetInstanceID()}");
+                }
+            }
+            else
+            {
+                Debug.Log($"[DEBUG] {gameObject.name}: gridManager.isLookingPlayer is FALSE");
             }
         }
     }
-
 
     public void AddDamage(int shootDamage)
     {
@@ -52,6 +68,7 @@ public class GunEnemyBase : ChaseEnemyBase, IDamageble, IShootble
         Vector3 bulletDirection = (playerTransform.position - bulletOutTransform.position).normalized;
 
         GameObject shotObj = Instantiate(obj, bulletOutTransform.position, Quaternion.identity);
+        Destroy(shotObj, bulletDistraction);
 
         // プレイヤーの方向に向けて銃弾を飛ばす
         // Rigidbodyの速度はVector3で指定するため、Vector2からVector3にキャストするか、最初からVector3で計算する
