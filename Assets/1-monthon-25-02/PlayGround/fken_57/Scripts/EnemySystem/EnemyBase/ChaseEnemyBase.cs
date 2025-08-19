@@ -1,8 +1,7 @@
 using UnityEngine;
-
 public class ChaseEnemyBase : MonoBehaviour
 {
-    [SerializeField] GridManager gridManager;
+    [SerializeField] protected GridManager gridManager;
     [SerializeField] SearchPlayer searchPlayer;
     [SerializeField] float intervalTime = 4f;
     private float _Time = 0;
@@ -10,7 +9,7 @@ public class ChaseEnemyBase : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     // Update is called once per frame
-    void Update()
+    protected void Update()
     {
         if (isLookingFor)
         {
@@ -33,3 +32,4 @@ public class ChaseEnemyBase : MonoBehaviour
         }
     }
 }
+
