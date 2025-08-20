@@ -148,9 +148,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3dbe8fe7fd7dd094cb2ca6b0e4e8fb14, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  pauseMenuUI: {fileID: 0}
-  GameOverUIScene: 
-  Player: {fileID: 0}
 --- !u!4 &47685906
 Transform:
   m_ObjectHideFlags: 0
