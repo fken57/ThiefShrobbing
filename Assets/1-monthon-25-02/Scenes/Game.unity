@@ -400,9 +400,41 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2804594960860973874, guid: 180d21817f4fdaf4db3bfb1d584a05ba, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2804594960860973874, guid: 180d21817f4fdaf4db3bfb1d584a05ba, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2804594960860973874, guid: 180d21817f4fdaf4db3bfb1d584a05ba, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 135
+      objectReference: {fileID: 0}
+    - target: {fileID: 3624018666506452508, guid: 180d21817f4fdaf4db3bfb1d584a05ba, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5532897438168912348, guid: 180d21817f4fdaf4db3bfb1d584a05ba, type: 3}
       propertyPath: m_Name
       value: UIset
+      objectReference: {fileID: 0}
+    - target: {fileID: 5671936477750616119, guid: 180d21817f4fdaf4db3bfb1d584a05ba, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 125
+      objectReference: {fileID: 0}
+    - target: {fileID: 6252235308164202111, guid: 180d21817f4fdaf4db3bfb1d584a05ba, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6252235308164202111, guid: 180d21817f4fdaf4db3bfb1d584a05ba, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6252235308164202111, guid: 180d21817f4fdaf4db3bfb1d584a05ba, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 135
       objectReference: {fileID: 0}
     - target: {fileID: 7692344570173125014, guid: 180d21817f4fdaf4db3bfb1d584a05ba, type: 3}
       propertyPath: m_LocalPosition.x
