@@ -89,6 +89,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8670984019668676275, guid: 1ad9939e986dd2348be56fdcab11cd0c, type: 3}
+      propertyPath: gridWidth
+      value: 56
+      objectReference: {fileID: 0}
+    - target: {fileID: 8670984019668676275, guid: 1ad9939e986dd2348be56fdcab11cd0c, type: 3}
+      propertyPath: gridHeight
+      value: 30
+      objectReference: {fileID: 0}
     - target: {fileID: 9151295527583306396, guid: 1ad9939e986dd2348be56fdcab11cd0c, type: 3}
       propertyPath: bullet
       value: 
@@ -195,7 +203,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1d51d5ee81968614d95253ab488a8c1a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  disappearTime: 6
   gunEnemyBase: {fileID: 8858719321610143909}
 --- !u!4 &8192564822466773348 stripped
 Transform:
