@@ -27,6 +27,7 @@ public class UIManager : MonoBehaviour
             Debug.LogError("EscManagerが複数存在します");
             return;
         }
+        Player = GameObject.FindGameObjectWithTag("Player");
     }
 
 
@@ -58,7 +59,7 @@ public class UIManager : MonoBehaviour
         if (Player == null)
         {
             GameOverUI.SetActive(true); // ゲームオーバーUIを表示
-            Time.timeScale = 0; // ゲームを一時停止
+            pauseMenuUI.SetActive(false); // ポーズメニューを非表示にする
         }
     }
 
