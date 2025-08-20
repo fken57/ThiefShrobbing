@@ -18,6 +18,7 @@ public class HoldEnemyBase : ChaseEnemyBase, IDamageble
 
     public void AddDamage(int holdDamage)
     {
-        Debug.Log("プレイヤーに" + holdDamage+"!");
+        Debug.Log("プレイヤーに" + holdDamage + "!");
+        HPManager.Instance.currentHP -= holdDamage;
     }
 }

@@ -49,6 +49,7 @@ public class GunEnemyBase : ChaseEnemyBase, IDamageble, IShootble
     public void AddDamage(int shootDamage)
     {
         Debug.Log("プレイヤーに" + shootDamage + "!");
+        HPManager.Instance.currentHP -= shootDamage;
     }
 
     public void LaunchGunfire(GameObject obj)

@@ -34,5 +34,6 @@ public class TrapEnemyBase : MonoBehaviour, IDamageble
     public void AddDamage(int trapDamage)
     {
         Debug.Log("敵に" + trapDamage + "ダメージ");
+        HPManager.Instance.currentHP -= trapDamage;
     }
 }
