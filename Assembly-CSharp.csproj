@@ -72,6 +72,7 @@
     <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\HPManager\HPManager.cs" />
     <Compile Include="Assets\1-monthon-25-02\PlayGround\aspara\scripts-aspara\LegendTreasure.cs" />
     <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\GameManager.cs" />
+    <Compile Include="Assets\1-monthon-25-02\PlayGround\Fujitake\Scripts\HUDUI.cs" />
     <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\BfsAISystem\GridManager.cs" />
     <Compile Include="Assets\1-monthon-25-02\PlayGround\aspara\scripts-aspara\CommonTreasure.cs" />
     <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\EnemySystem\HoldEnemyAnker\HoldEnemyAnker.cs" />
