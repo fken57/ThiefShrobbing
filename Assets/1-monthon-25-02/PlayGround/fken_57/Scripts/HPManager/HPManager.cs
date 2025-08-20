@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class HPManager : MonoBehaviour
 {
-    [SerializeField] private int maxHP = 100;
+    public int maxHP = 100;
     public int currentHP;
     public static HPManager Instance { get; private set; }
     private void Awake()
