@@ -82,6 +82,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4095900568863204426, guid: b7775f34088d8da42ab30ba712e19fd3, type: 3}
+      propertyPath: GameScene
+      value: Game
+      objectReference: {fileID: 0}
+    - target: {fileID: 4095900568863204426, guid: b7775f34088d8da42ab30ba712e19fd3, type: 3}
       propertyPath: ExitButton
       value: 
       objectReference: {fileID: 7383086621089727447}
