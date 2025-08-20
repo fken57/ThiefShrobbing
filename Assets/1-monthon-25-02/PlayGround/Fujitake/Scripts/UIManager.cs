@@ -9,56 +9,75 @@ public class UIManager : MonoBehaviour
     [SerializeField] private Button RetryButton;
     [SerializeField] private Button ExitButton;
     [SerializeField] private GameObject GameOverUI;
-    [SerializeField] private String GameScene;
-    [SerializeField] private GameObject pauseMenuUI;  // ポーズメニューのUIパネル
-    [SerializeField] private Button resumeButton;     // 再開ボタン
-    [SerializeField] private Button quitButton;       // 終了ボタン
+    [SerializeField] private string GameScene;
+    [SerializeField] private GameObject pauseMenuUI;
+    [SerializeField] private Button resumeButton;
+    [SerializeField] private Button quitButton;
 
     public static UIManager Instance { get; private set; }
+
+    private bool isPaused = false;
 
     void Awake()
     {
         if (Instance == null)
         {
             Instance = this;
+            // シーンをまたいで存在させる場合はこちらを使用
+            // DontDestroyOnLoad(gameObject);
         }
         else
         {
-            Debug.LogError("EscManagerが複数存在します");
-            return;
+            Debug.LogError("UIManagerが複数存在します。");
+            Destroy(gameObject);
         }
     }
 
-
-    private bool isPaused = false;
-
     private void Start()
     {
-        // パネルを初期状態で非表示に
         pauseMenuUI.SetActive(false);
-        GameOverUI.SetActive(false); // ゲームオーバーUIを非表示にする
-        // ボタンのonClickイベントにリスナーを追加
+        GameOverUI.SetActive(false);
+
         RetryButton.onClick.AddListener(RetryOnClick);
         ExitButton.onClick.AddListener(ExitOnClick);
-
-        // ボタンにリスナーを追加
         resumeButton.onClick.AddListener(ResumeGame);
         quitButton.onClick.AddListener(QuitGame);
     }
 
     private void Update()
     {
+        // ゲームオーバー状態のチェック
+        if (GameManager.Instance.isGameOver)
+        {
+            // ゲームオーバー時にポーズメニューが表示されないようにする
+            if (pauseMenuUI.activeSelf)
+            {
+                pauseMenuUI.SetActive(false);
+            }
+
+            // ゲームオーバーUIを表示し、時間を停止
+            if (!GameOverUI.activeSelf)
+            {
+                GameOverUI.SetActive(true);
+                Time.timeScale = 0;
+            }
+            return;
+        }
+
         // ESCキーでポーズ切り替え
         if (Input.GetKeyDown(KeyCode.Escape))
         {
             TogglePause();
         }
 
-        // ゲームオーバー状態のチェック
-        if (Player == null)
+        // ポーズ状態に応じて時間を制御
+        if (isPaused)
         {
-            GameOverUI.SetActive(true); // ゲームオーバーUIを表示
-            Time.timeScale = 0; // ゲームを一時停止
+            Time.timeScale = 0;
+        }
+        else
+        {
+            Time.timeScale = 1;
         }
     }
 
@@ -76,50 +95,46 @@ public class UIManager : MonoBehaviour
 
     private void PauseGame()
     {
-        // ゲーム時間を停止
-        Time.timeScale = 0f;
-
-        // UIを表示
         pauseMenuUI.SetActive(true);
-
-        // ポーズ状態を更新
         isPaused = true;
     }
 
     public void ResumeGame()
     {
-        // ゲーム時間を通常に戻す
-        Time.timeScale = 1f;
-
-        // UIを非表示
         pauseMenuUI.SetActive(false);
-
-        // ポーズ状態を更新
         isPaused = false;
     }
 
     public void QuitGame()
     {
-        // ゲーム時間を元に戻す
         Time.timeScale = 1f;
-
-        // アプリケーション終了（エディタでは動作しない）
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
 #else
-            Application.Quit();
+        Application.Quit();
 #endif
     }
+    
+    // ゲームオーバー時にプレイヤーが呼び出すメソッド
+    public void ShowGameOverUI()
+    {
+        // GameManagerのisGameOverをtrueにする
+        GameManager.Instance.isGameOver = true;
+    }
+
     void RetryOnClick()
     {
-        GameOverUI.SetActive(false);
+        Time.timeScale = 1;
         SceneManager.LoadScene(GameScene);
-        Time.timeScale = 1; // ゲームの時間を再開
     }
+
     void ExitOnClick()
     {
-        GameOverUI.SetActive(false);
-        Application.Quit();
+        Time.timeScale = 1;
+#if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
     }
 }

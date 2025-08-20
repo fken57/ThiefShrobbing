@@ -1,3 +1,4 @@
+using UnityEditor.Rendering.LookDev;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -14,14 +15,11 @@ public class PlayerXController : MonoBehaviour
     private float hidingTime = 0;
     Rigidbody2D rb2d;
     [SerializeField] float hideableTime;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+   void Start()
     {
         stealAction = InputSystem.actions["Interact"];
         rb2d = GetComponent<Rigidbody2D>();
     }
-
-    // Update is called once per frame
     void Update()
     {
         StealTreasure();
@@ -38,7 +36,12 @@ public class PlayerXController : MonoBehaviour
             //Treasureを盗む処理
             if (stealTime >= currentTreasure.GetOpeningTime())
             {
-                //後でスコア処理追加
+                //後でスコア処理追加<<追加しました
+                //currentTreasureのvalueをtreasureScoreに格納
+                int treasureScore = currentTreasure.GetValue();
+                //ScoreManagerのAddScoreを呼び出し
+                ScoreManager.Instance.AddScore(treasureScore);
+                Debug.Log(ScoreManager.Instance.sumScore);
                 Destroy(currentTreasure.gameObject);
                 stealTime = 0;
                 currentTreasure = null;
