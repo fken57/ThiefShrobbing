@@ -27,10 +27,10 @@ public class HPManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(currentHP <= 0)
+        if (currentHP <= 0)
         {
             Debug.Log("HPが0になりました。ゲームオーバーです。");
-            // ゲームオーバー処理をここに追加
+            GameManager.Instance.isGameOver = true;
         }
     }
 }
