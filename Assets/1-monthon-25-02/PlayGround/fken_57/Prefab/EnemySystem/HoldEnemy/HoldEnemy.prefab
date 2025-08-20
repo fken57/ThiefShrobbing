@@ -368,8 +368,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   tileSize: 1
-  gridWidth: 10
-  gridHeight: 10
+  gridWidth: 56
+  gridHeight: 30
   isLookingPlayer: 0
   intervalTime: 2
   bfs: {fileID: 607496940271137688}
