@@ -49,22 +49,34 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\1-monthon-25-02\PlayGround\aspara\scripts-aspara\PlayerXController.cs" />
+    <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\EnemySystem\EnemyBase\ChaseEnemyBase.cs" />
     <Compile Include="Assets\1-monthon-25-02\Scripts\CheckerboardGenerator.cs" />
-    <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\IDamageble.cs" />
+    <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\EnemySystem\GunEnemy\Bullet.cs" />
+    <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\BfsAISystem\BfsPathfinding.cs" />
+    <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\EnemyInterface\IDamageble.cs" />
     <Compile Include="Assets\1-monthon-25-02\PlayGround\aspara\scripts-aspara\TreasureBase.cs" />
-    <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\GridManager.cs" />
-    <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\EnemyBase.cs" />
+    <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\EnemySystem\EnemyBase\SearchRotation.cs" />
+    <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\EnemySystem\TrapEnemy\TrapManager.cs" />
+    <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\EnemySystem\EnemyBase\EnemyMover.cs" />
     <Compile Include="Assets\1-monthon-25-02\Scripts\PlayerMoveController.cs" />
-    <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\SearchPlayer.cs" />
+    <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\EnemySystem\GunEnemy\GunEnemyBase.cs" />
     <Compile Include="Assets\1-monthon-25-02\PlayGround\aspara\scripts-aspara\XTriggerRotate.cs" />
-    <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\SearchRotation.cs" />
+    <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\EnemySystem\TraqingCamera\CameraSearch.cs" />
+    <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\EnemySystem\HoldEnemy\HoldEnemyBase.cs" />
+    <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\EnemyInterface\IShootble.cs" />
+    <Compile Include="Assets\1-monthon-25-02\PlayGround\aspara\scripts-aspara\ScoreManager.cs" />
     <Compile Include="Assets\1-monthon-25-02\PlayGround\Fujitake\Scripts\UIManager.cs" />
-    <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\EnemyMover.cs" />
+    <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\EnemySystem\EnemyBase\SearchPlayer.cs" />
     <Compile Include="Assets\AutoSave\AutoSave.cs" />
+    <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\EnemySystem\HoldEnemy\DetectHoldEnemyPlayer.cs" />
+    <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\HPManager\HPManager.cs" />
     <Compile Include="Assets\1-monthon-25-02\PlayGround\aspara\scripts-aspara\LegendTreasure.cs" />
+    <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\GameManager.cs" />
+    <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\BfsAISystem\GridManager.cs" />
     <Compile Include="Assets\1-monthon-25-02\PlayGround\aspara\scripts-aspara\CommonTreasure.cs" />
+    <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\EnemySystem\HoldEnemyAnker\HoldEnemyAnker.cs" />
     <Compile Include="Assets\1-monthon-25-02\PlayGround\aspara\scripts-aspara\RareTreasure.cs" />
-    <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\BfsPathfinding.cs" />
+    <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\EnemySystem\TrapEnemy\TrapEnemyBase.cs" />
     <Compile Include="Assets\1-monthon-25-02\PlayGround\aspara\scripts-aspara\UnCommonTreasure.cs" />
   </ItemGroup>
   <ItemGroup>
