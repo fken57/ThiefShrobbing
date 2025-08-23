@@ -26,10 +26,10 @@ public class HUDUI : MonoBehaviour
     void Update()
     {
         // HPとスコアマネージャーから最新の情報を取得してUIを更新
-        //if (HPManager.Instance != null && ScoreManager.Instance != null)
-        //{
-            UpdateContent(50, 0);
-        // }
+        if (HPManager.Instance != null && ScoreManager.Instance != null)
+        {
+            UpdateContent(HPManager.Instance.currentHP, ScoreManager.Instance.sumScore);
+        }
     }
 
         public void UpdateContent(int currentHealth, int score)

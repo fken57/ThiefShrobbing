@@ -400,9 +400,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3624018666506452508, guid: 180d21817f4fdaf4db3bfb1d584a05ba, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5532897438168912348, guid: 180d21817f4fdaf4db3bfb1d584a05ba, type: 3}
       propertyPath: m_Name
       value: UIset
+      objectReference: {fileID: 0}
+    - target: {fileID: 5671936477750616119, guid: 180d21817f4fdaf4db3bfb1d584a05ba, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6252235308164202111, guid: 180d21817f4fdaf4db3bfb1d584a05ba, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6252235308164202111, guid: 180d21817f4fdaf4db3bfb1d584a05ba, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 7692344570173125014, guid: 180d21817f4fdaf4db3bfb1d584a05ba, type: 3}
       propertyPath: m_LocalPosition.x
@@ -891,6 +907,33 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fb62eb846adf441e0a28756177340bfd, type: 3}
+--- !u!1 &1433261383 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3249508195877434954, guid: 2d1f5c9bc34620543bf5a796f974603d, type: 3}
+  m_PrefabInstance: {fileID: 1514315047}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &1433261386
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1433261383}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: -6822127124062211820, guid: b000fd8144deb4e408ec7b5e8235e9f7, type: 3}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &1514315047
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -943,10 +986,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: HoldEnemy
       objectReference: {fileID: 0}
+    - target: {fileID: 8160297529868261333, guid: 2d1f5c9bc34620543bf5a796f974603d, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 7869548029850252507, guid: b000fd8144deb4e408ec7b5e8235e9f7, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3249508195877434954, guid: 2d1f5c9bc34620543bf5a796f974603d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1433261386}
   m_SourcePrefab: {fileID: 100100000, guid: 2d1f5c9bc34620543bf5a796f974603d, type: 3}
 --- !u!1 &1514315048 stripped
 GameObject:

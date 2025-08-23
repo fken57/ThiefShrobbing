@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class SearchRotation : MonoBehaviour
 {
-    [SerializeField] Transform parentTransform; // 親オブジェクトのTransform
+    [SerializeField] Transform parentTransform;
     private Vector3 previousPosition;
 
     void Start()
