@@ -12,7 +12,7 @@ public class AtlasTitleScript : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Return))
         {
-            SceneManager.LoadScene("atlas");
+            SceneManager.LoadScene("atlas_choosing");
         }
     }
 }
