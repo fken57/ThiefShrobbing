@@ -1,9 +1,12 @@
+using Unity.VisualScripting;
+using UnityEditor.Rendering.LookDev;
 using UnityEngine;
 
 public class ScoreManager : MonoBehaviour
 {
     public static ScoreManager Instance { get; private set; }
     public int sumScore;
+    [SerializeField] float goalBonus;//ゴール時のスコア乗算倍率
     void Awake()
     {
         if (Instance == null)
@@ -27,5 +30,12 @@ public class ScoreManager : MonoBehaviour
     public void AddScore(int treasureScore)
     {
         sumScore += treasureScore;
+        Debug.Log("スコア：" + sumScore + "(+" + treasureScore + ")");
+    }
+    public void MultiplyScore()
+    {
+        //もしスコアが小数になっても切り捨てる。
+        sumScore = Mathf.FloorToInt(sumScore * goalBonus);
+        Debug.Log("最終スコア：" + sumScore);
     }
 }
