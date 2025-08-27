@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 public class GunEnemyBase : ChaseEnemyBase, IDamageble, IShootble
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -8,8 +9,10 @@ public class GunEnemyBase : ChaseEnemyBase, IDamageble, IShootble
     [SerializeField] float bulletDistraction = 2f;
     [SerializeField] GameObject bullet;
     [SerializeField] Transform bulletOutTransform;
+    [SerializeField] float shootTakeTime = 0.5f;
     private Transform playerTransform;
     private float _Timer = 0f;
+    public bool isGunEnemyShooting { get; private set; } = false;
     void Start()
     {
 
@@ -29,6 +32,7 @@ public class GunEnemyBase : ChaseEnemyBase, IDamageble, IShootble
                 {
                     Debug.Log($"[DEBUG] {gameObject.name}: bullet is set. bullet name: {bullet.name}, bulletOutTransform: {(bulletOutTransform != null ? bulletOutTransform.name : "null")}");
                     LaunchGunfire(bullet);
+                    StartCoroutine(ShootIntervalCoroutine());
                 }
                 else
                 {
@@ -74,5 +78,12 @@ public class GunEnemyBase : ChaseEnemyBase, IDamageble, IShootble
         // プレイヤーの方向に向けて銃弾を飛ばす
         // Rigidbodyの速度はVector3で指定するため、Vector2からVector3にキャストするか、最初からVector3で計算する
         shotObj.GetComponent<Rigidbody2D>().linearVelocity = bulletDirection * ballSpeed;
+    }
+
+    IEnumerator ShootIntervalCoroutine()
+    {
+        isGunEnemyShooting = true;
+        yield return new WaitForSeconds(shootTakeTime);
+        isGunEnemyShooting = false;
     }
 }

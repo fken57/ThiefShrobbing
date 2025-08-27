@@ -7,7 +7,8 @@ public class CameraSearch : MonoBehaviour
     [SerializeField] Transform searchTransform;
     [SerializeField] float radianMax = 70f;
     [SerializeField] HoldEnemyAnker holdEnemyAnker;
-    [SerializeField] float searchDistance = 10f; // レイキャストの射程距離
+    [SerializeField] float searchDistance = 10f;
+     // レイキャストの射程距離
 
     void Update()
     {

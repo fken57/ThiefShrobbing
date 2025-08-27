@@ -33,6 +33,54 @@ Transform:
   - {fileID: 2396016495377853297}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &5783391891204402834
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5409484302643201903}
+  - component: {fileID: 4682859021806060939}
+  m_Layer: 0
+  m_Name: BombEnemyAnimator
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5409484302643201903
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5783391891204402834}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2396016495377853297}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4682859021806060939
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5783391891204402834}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c88e1e6c9de09e41a510a124744117d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  parentTransform: {fileID: 2396016495377853297}
+  enemyAnimator: {fileID: 7391738679382243935}
+  spriteRenderer: {fileID: 3789576829620215929}
+  gunEnemyBase: {fileID: 4695347911527709870}
 --- !u!1001 &4569892684966878678
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -89,6 +137,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bomb
       objectReference: {fileID: 0}
+    - target: {fileID: 5127191277344625423, guid: 7fa6f32d3a5b41a499ff461bcf88e417, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -116,6 +168,10 @@ PrefabInstance:
       propertyPath: bullet
       value: 
       objectReference: {fileID: 8668572086547042009}
+    - target: {fileID: 7748641355997422262, guid: ee43760808d2b1640be454d31da090df, type: 3}
+      propertyPath: mover
+      value: 
+      objectReference: {fileID: 203915466978541068}
     - target: {fileID: 8504217177529498708, guid: ee43760808d2b1640be454d31da090df, type: 3}
       propertyPath: m_Name
       value: BombEnemy
@@ -160,14 +216,50 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 7141710506590464757, guid: ee43760808d2b1640be454d31da090df, type: 3}
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 8978355835954833081, guid: ee43760808d2b1640be454d31da090df, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5409484302643201903}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8504217177529498708, guid: ee43760808d2b1640be454d31da090df, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 203915466978541068}
+    - targetCorrespondingSourceObject: {fileID: 921344721447365718, guid: ee43760808d2b1640be454d31da090df, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7391738679382243935}
   m_SourcePrefab: {fileID: 100100000, guid: ee43760808d2b1640be454d31da090df, type: 3}
 --- !u!4 &2396016495377853297 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8978355835954833081, guid: ee43760808d2b1640be454d31da090df, type: 3}
+  m_PrefabInstance: {fileID: 6762677516271193544}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &3160637613236695452 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8504217177529498708, guid: ee43760808d2b1640be454d31da090df, type: 3}
+  m_PrefabInstance: {fileID: 6762677516271193544}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &203915466978541068
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3160637613236695452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6219436967264b54995e620e44d54443, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  moveSpeed: 1
+  tileSize: 1
+  rb2D: {fileID: 8952288579844199189}
+  gunEnemyBase: {fileID: 4695347911527709870}
+--- !u!212 &3789576829620215929 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 7588164404798942641, guid: ee43760808d2b1640be454d31da090df, type: 3}
   m_PrefabInstance: {fileID: 6762677516271193544}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &4695347911527709870 stripped
@@ -175,9 +267,41 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2085414372001624422, guid: ee43760808d2b1640be454d31da090df, type: 3}
   m_PrefabInstance: {fileID: 6762677516271193544}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 3160637613236695452}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 205e0ec29beac0e4ab04d50717dd0704, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &5841341865794773406 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 921344721447365718, guid: ee43760808d2b1640be454d31da090df, type: 3}
+  m_PrefabInstance: {fileID: 6762677516271193544}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &7391738679382243935
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5841341865794773406}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: d3ac94a75b60e5e47b0ea0dfd02a8658, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!50 &8952288579844199189 stripped
+Rigidbody2D:
+  m_CorrespondingSourceObject: {fileID: 2442411522463096541, guid: ee43760808d2b1640be454d31da090df, type: 3}
+  m_PrefabInstance: {fileID: 6762677516271193544}
+  m_PrefabAsset: {fileID: 0}

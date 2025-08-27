@@ -5,9 +5,9 @@ public class EnemyAnimator : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     [SerializeField] Transform parentTransform; // 親オブジェクトのTransform
     private Vector3 previousPosition;
-    [SerializeField] Animator enemyAnimator;
+    [SerializeField] protected Animator enemyAnimator;
     [SerializeField] SpriteRenderer spriteRenderer;
-    void Start()
+    protected void Start()
     {
         // 親のTransformをStartで取得
         if (parentTransform == null)
@@ -18,7 +18,7 @@ public class EnemyAnimator : MonoBehaviour
 
     }
 
-    void Update()
+    protected void Update()
     {
         // フレーム間の位置の変化から移動方向を計算
         Vector3 enemyDirection = parentTransform.position - previousPosition;
