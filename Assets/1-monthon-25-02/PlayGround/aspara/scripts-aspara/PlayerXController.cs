@@ -129,7 +129,7 @@ public class PlayerXController : MonoBehaviour
             //ScoreManagerのMultiplyScoreを使用してスコアを乗算する。倍率はScoreManagerで管理
             ScoreManager.Instance.MultiplyScore();
             //GameManagerからGameOverを起動。GameOverの挙動ってこれでOK?
-            GameManager.Instance.isGameOver = true;
+            UIManager.Instance.ShowGameOverUI();
         }
     }
     //Exitオブジェクトの取得
