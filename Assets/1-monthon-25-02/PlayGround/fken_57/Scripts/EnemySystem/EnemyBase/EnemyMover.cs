@@ -4,15 +4,14 @@ using UnityEngine;
 
 public class EnemyMover : MonoBehaviour
 {
-    private List<Vector2Int> path;
+    protected List<Vector2Int> path;
     public float moveSpeed = 5f;
     public float tileSize;
-    GridManager gridManager;
-    [SerializeField]Rigidbody2D rb2D;
+    protected GridManager gridManager;
+    [SerializeField] protected Rigidbody2D rb2D;
 
-    void Start()
-    {
-        // GridManagerがnullでないことを確認し、tileSizeを取得
+    protected void Start()
+    {        // GridManagerがnullでないことを確認し、tileSizeを取得
         if (gridManager == null)
         {
             gridManager = FindObjectOfType<GridManager>();
@@ -50,7 +49,7 @@ public class EnemyMover : MonoBehaviour
     /// <summary>
     /// 経路に沿って移動するコルーチン
     /// </summary>
-    IEnumerator FollowPath()
+    protected virtual IEnumerator FollowPath()
     {
         // 最初のタイル（現在地）はスキップ
         for (int i = 1; i < path.Count; i++)
