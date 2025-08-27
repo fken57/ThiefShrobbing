@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3588249597320681157}
   - component: {fileID: 1069194564948440715}
   - component: {fileID: 9222176428337181448}
+  - component: {fileID: 4834078700071321136}
   m_Layer: 8
   m_Name: Player
   m_TagString: Player
@@ -125,7 +126,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   walkSpeed: 3
-  dashSpeed: 6
+  dashSpeed: 5
+  exhaustedSpeed: 2
 --- !u!114 &9222176428337181448
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -142,6 +144,21 @@ MonoBehaviour:
   - {fileID: 5006038563555098160}
   - {fileID: 4446102681285355885}
   hideableTime: 5
+--- !u!114 &4834078700071321136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 983905634922553874}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a7cf76043c7a418dbbb1379a3c64d8d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxStamina: 100
+  consumeAmount: 40
+  recoverAmount: 20
 --- !u!1 &2741129872692554027
 GameObject:
   m_ObjectHideFlags: 0
