@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 public class TrapEnemyBase : MonoBehaviour, IDamageble
 {
@@ -6,9 +7,10 @@ public class TrapEnemyBase : MonoBehaviour, IDamageble
     [SerializeField] float trapGeneTime = 10;
     [SerializeField] GameObject trap;
     [SerializeField] Transform trapEnemyTransform;
-    public int trapDamage=20;
+    public int trapDamage = 20;
     public int trapSettingAmount = 0;
     private float _trapSetInterval = 0;
+    public bool isTrapEnemyTrapping { get; private set; } = false;
 
     // trapLocationをクラスのフィールドとして宣言
     private Vector3 trapLocation;
@@ -35,5 +37,12 @@ public class TrapEnemyBase : MonoBehaviour, IDamageble
     {
         Debug.Log("敵に" + trapDamage + "ダメージ");
         HPManager.Instance.currentHP -= trapDamage;
+    }
+    
+    IEnumerator TrapSettingCoroutine()
+    {
+        isTrapEnemyTrapping = true;
+        yield return new WaitForSeconds(1f); // トラップ設置にかかる時間を調整
+        isTrapEnemyTrapping = false;
     }
 }
