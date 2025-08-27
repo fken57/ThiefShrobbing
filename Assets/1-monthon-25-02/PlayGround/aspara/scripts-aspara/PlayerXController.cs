@@ -1,4 +1,5 @@
 using UnityEditor.Rendering.LookDev;
+using UnityEditor.Tilemaps;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -6,7 +7,7 @@ public class PlayerXController : MonoBehaviour
 {
     [SerializeField] Transform[] XCheckers;
     private TreasureBase currentTreasure = null;
-    InputAction stealAction;
+    InputAction XAction;
     private float stealTime = 0;
     private GameObject HideSpace = null;//隠れ場所の検知用
     private GameObject HidingSpace = null;//隠れている場所。スプライト変更したい時はこっち使ってね
@@ -15,21 +16,23 @@ public class PlayerXController : MonoBehaviour
     private float hidingTime = 0;
     Rigidbody2D rb2d;
     [SerializeField] float hideableTime;
-   void Start()
+    private GameObject ExitObject = null;//プレイヤーが触れているExitオブジェクト
+    void Start()
     {
-        stealAction = InputSystem.actions["Interact"];
+        XAction = InputSystem.actions["Interact"];
         rb2d = GetComponent<Rigidbody2D>();
     }
     void Update()
     {
         StealTreasure();
         PlayerHide();
+        Exit();
     }
     void StealTreasure()
     {
         //長押しの処理
         currentTreasure = GetCurrentTreasure();
-        if (currentTreasure != null && stealAction.IsPressed())
+        if (currentTreasure != null && XAction.IsPressed())
         {
             stealTime += Time.deltaTime;
             Debug.Log(stealTime);
@@ -41,7 +44,7 @@ public class PlayerXController : MonoBehaviour
                 int treasureScore = currentTreasure.GetValue();
                 //ScoreManagerのAddScoreを呼び出し
                 ScoreManager.Instance.AddScore(treasureScore);
-                Debug.Log(ScoreManager.Instance.sumScore);
+                //Debug.Log(ScoreManager.Instance.sumScore);
                 Destroy(currentTreasure.gameObject);
                 stealTime = 0;
                 currentTreasure = null;
@@ -69,8 +72,8 @@ public class PlayerXController : MonoBehaviour
     void PlayerHide()
     {
         HideSpace = GetHideSpace();
-        //隠れる処理。隠れるボタンと盗むボタンは同じなのでstealActionになってます
-        if (HideSpace != null && stealAction.WasPressedThisFrame())
+        //隠れる処理。隠れるボタンと盗むボタンは同じなのでstealActionになってます>>stealActionからXActionに名称変更
+        if (HideSpace != null && XAction.WasPressedThisFrame())
         {
             Debug.Log("隠れる処理を実行します");
             //プレイヤーの位置座標を取得
@@ -91,7 +94,7 @@ public class PlayerXController : MonoBehaviour
             //隠れ時間を加算
             hidingTime += Time.deltaTime;
             //時間制限か隠れ中のX入力で隠れ解除、元の位置に戻す
-            if (hidingTime >= hideableTime || stealAction.WasPressedThisFrame())
+            if (hidingTime >= hideableTime || XAction.WasPressedThisFrame())
             {
                 isHiding = false;
                 hidingTime = 0;
@@ -107,6 +110,32 @@ public class PlayerXController : MonoBehaviour
     GameObject GetHideSpace()
     {
         var mask = 1 << LayerMask.NameToLayer("Hideable");
+        foreach (var checker in XCheckers)
+        {
+            var collider = Physics2D.OverlapPoint(checker.position, mask);
+            if (collider != null)
+            {
+                return collider.gameObject;
+            }
+        }
+        return null;
+    }
+    void Exit()
+    {
+        ExitObject = GetExitObject();
+        if (ExitObject != null && XAction.WasPressedThisFrame())
+        {
+            Debug.Log("脱出処理を実行します");
+            //ScoreManagerのMultiplyScoreを使用してスコアを乗算する。倍率はScoreManagerで管理
+            ScoreManager.Instance.MultiplyScore();
+            //GameManagerからGameOverを起動。GameOverの挙動ってこれでOK?
+            UIManager.Instance.ShowGameOverUI();
+        }
+    }
+    //Exitオブジェクトの取得
+    GameObject GetExitObject()
+    {
+        var mask = 1 << LayerMask.NameToLayer("Exit");
         foreach (var checker in XCheckers)
         {
             var collider = Physics2D.OverlapPoint(checker.position, mask);

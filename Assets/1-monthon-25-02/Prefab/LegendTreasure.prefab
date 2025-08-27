@@ -102,7 +102,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   openingTime: 5
-  value: 4
+  value: 5000
 --- !u!61 &6616933985483810562
 BoxCollider2D:
   m_ObjectHideFlags: 0
