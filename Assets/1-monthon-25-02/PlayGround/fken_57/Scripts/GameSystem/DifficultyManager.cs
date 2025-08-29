@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class NewMonoBehaviourScript : MonoBehaviour
+public class DifficultyManager : MonoBehaviour
 {
     [SerializeField] int initialDifficulty = 1;
     public int currentDifficulty { get; private set;}

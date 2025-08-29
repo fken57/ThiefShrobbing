@@ -28,6 +28,8 @@ public class TrapEnemyBase : MonoBehaviour, IDamageble
             // trapをtrapLocationに生成
             trapLocation = trapEnemyTransform.position;
             GameObject obj = Instantiate(trap, trapLocation, Quaternion.identity);
+            obj.SetActive(true);
+            StartCoroutine(TrapSettingCoroutine());
             trapSettingAmount += 1;
             _trapSetInterval = 0;
         }

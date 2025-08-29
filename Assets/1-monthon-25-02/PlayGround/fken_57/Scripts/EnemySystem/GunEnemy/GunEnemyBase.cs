@@ -73,6 +73,7 @@ public class GunEnemyBase : ChaseEnemyBase, IDamageble, IShootble
         Vector3 bulletDirection = (playerTransform.position - bulletOutTransform.position).normalized;
 
         GameObject shotObj = Instantiate(obj, bulletOutTransform.position, Quaternion.identity);
+        shotObj.SetActive(true);
         Destroy(shotObj, bulletDistraction);
 
         // プレイヤーの方向に向けて銃弾を飛ばす
