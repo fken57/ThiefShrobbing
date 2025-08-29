@@ -43,6 +43,5 @@ public class PlayerStaminaController : MonoBehaviour
                 CanDash = true;
             }
         }
-        Debug.Log(Stamina);
     }
 }
