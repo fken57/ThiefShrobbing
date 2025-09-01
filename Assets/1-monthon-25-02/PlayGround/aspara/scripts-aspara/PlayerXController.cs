@@ -2,11 +2,13 @@ using UnityEditor.Rendering.LookDev;
 using UnityEditor.Tilemaps;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System;
 
 public class PlayerXController : MonoBehaviour
 {
     [SerializeField] Transform[] XCheckers;
     private TreasureBase currentTreasure = null;
+    private TreasureBase lastTreasure = null;//前フレームで触れていた宝
     InputAction XAction;
     private float stealTime = 0;
     private GameObject HideSpace = null;//隠れ場所の検知用
@@ -17,6 +19,8 @@ public class PlayerXController : MonoBehaviour
     Rigidbody2D rb2d;
     [SerializeField] float hideableTime;
     private GameObject ExitObject = null;//プレイヤーが触れているExitオブジェクト
+    public event Action<TreasureBase> OnTreasureEntered;//宝に触れたイベント
+    public event Action<TreasureBase> OnTreasureExited;//宝から離れたイベント
     void Start()
     {
         XAction = InputSystem.actions["Interact"];
@@ -30,8 +34,28 @@ public class PlayerXController : MonoBehaviour
     }
     void StealTreasure()
     {
+        lastTreasure = currentTreasure;//前フレームの宝を代入
+        currentTreasure = GetCurrentTreasure();//currentTreasureの更新
+        if (currentTreasure != lastTreasure)//宝の更新発生
+        {
+            if (currentTreasure != null && lastTreasure != null)//判定している宝の変更
+            {
+                Debug.Log("判定している宝の変更");
+                OnTreasureExited?.Invoke(lastTreasure);
+                OnTreasureEntered?.Invoke(currentTreasure);
+            }
+            else if (lastTreasure != null)//宝が判定から出た
+            {
+                Debug.Log("宝が判定から出た");
+                OnTreasureExited?.Invoke(lastTreasure);
+            }
+            else//新たに宝が判定に入った
+            {
+                Debug.Log("新たに宝が判定に入った");
+                OnTreasureEntered?.Invoke(currentTreasure);
+            }
+        }
         //長押しの処理
-        currentTreasure = GetCurrentTreasure();
         if (currentTreasure != null && XAction.IsPressed())
         {
             stealTime += Time.deltaTime;
@@ -44,7 +68,6 @@ public class PlayerXController : MonoBehaviour
                 int treasureScore = currentTreasure.GetValue();
                 //ScoreManagerのAddScoreを呼び出し
                 ScoreManager.Instance.AddScore(treasureScore);
-                //Debug.Log(ScoreManager.Instance.sumScore);
                 Destroy(currentTreasure.gameObject);
                 stealTime = 0;
                 currentTreasure = null;
