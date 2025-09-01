@@ -25,8 +25,8 @@ public class GameUIManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        GameOverUIHandler();
         EscUIHandler();
+        GameOverUIHandler();
     }
 
     public void EscUIHandler()
