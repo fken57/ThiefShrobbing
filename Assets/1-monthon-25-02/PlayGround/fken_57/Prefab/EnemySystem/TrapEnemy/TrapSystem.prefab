@@ -1,5 +1,52 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5995956578349472982
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2366125411561093416}
+  - component: {fileID: 8503863537544819118}
+  m_Layer: 0
+  m_Name: TrapAnimator
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2366125411561093416
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5995956578349472982}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3139561903481111103}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8503863537544819118
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5995956578349472982}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3070db69f1547146a7ca5ad763e4f2b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  parentTransform: {fileID: 3139561903481111103}
+  enemyAnimator: {fileID: 6350569144130762909}
+  spriteRenderer: {fileID: 5149130198926685527}
 --- !u!1 &6176948363834958421
 GameObject:
   m_ObjectHideFlags: 0
@@ -117,6 +164,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 4527278145257893684}
     m_Modifications:
     - target: {fileID: 259149284417189809, guid: a21be5343f2d6b34d939a75e598a30c8, type: 3}
+      propertyPath: mover
+      value: 
+      objectReference: {fileID: 4309342452852319440}
+    - target: {fileID: 259149284417189809, guid: a21be5343f2d6b34d939a75e598a30c8, type: 3}
       propertyPath: gridWidth
       value: 56
       objectReference: {fileID: 0}
@@ -172,10 +223,20 @@ PrefabInstance:
       propertyPath: m_Name
       value: TrapEnemy
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6334988722305518861, guid: a21be5343f2d6b34d939a75e598a30c8, type: 3}
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 8886906012080829128, guid: a21be5343f2d6b34d939a75e598a30c8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2366125411561093416}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1865062584310808752, guid: a21be5343f2d6b34d939a75e598a30c8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6350569144130762909}
+    - targetCorrespondingSourceObject: {fileID: 3893921637689818400, guid: a21be5343f2d6b34d939a75e598a30c8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4309342452852319440}
   m_SourcePrefab: {fileID: 100100000, guid: a21be5343f2d6b34d939a75e598a30c8, type: 3}
 --- !u!114 &2273545205160549489 stripped
 MonoBehaviour:
@@ -193,3 +254,61 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8886906012080829128, guid: a21be5343f2d6b34d939a75e598a30c8, type: 3}
   m_PrefabInstance: {fileID: 5820153768759210231}
   m_PrefabAsset: {fileID: 0}
+--- !u!212 &5149130198926685527 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 1706923247402599840, guid: a21be5343f2d6b34d939a75e598a30c8, type: 3}
+  m_PrefabInstance: {fileID: 5820153768759210231}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &5271286951557525575 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1865062584310808752, guid: a21be5343f2d6b34d939a75e598a30c8, type: 3}
+  m_PrefabInstance: {fileID: 5820153768759210231}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &6350569144130762909
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5271286951557525575}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 961b4698051e0004a960c9f80622c22c, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!50 &6776577523747781248 stripped
+Rigidbody2D:
+  m_CorrespondingSourceObject: {fileID: 1066907116828805751, guid: a21be5343f2d6b34d939a75e598a30c8, type: 3}
+  m_PrefabInstance: {fileID: 5820153768759210231}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &7407482529063521751 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3893921637689818400, guid: a21be5343f2d6b34d939a75e598a30c8, type: 3}
+  m_PrefabInstance: {fileID: 5820153768759210231}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4309342452852319440
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7407482529063521751}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a0aaec4230b3a6429c95a099e10408b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  moveSpeed: 1
+  tileSize: 1
+  rb2D: {fileID: 6776577523747781248}
+  trapEnemyBase: {fileID: 2273545205160549489}
