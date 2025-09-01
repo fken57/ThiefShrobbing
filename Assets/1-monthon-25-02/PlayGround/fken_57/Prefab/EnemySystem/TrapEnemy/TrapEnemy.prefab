@@ -536,3 +536,5 @@ MonoBehaviour:
   trapGeneTime: 10
   trap: {fileID: 0}
   trapEnemyTransform: {fileID: 8886906012080829128}
+  trapDamage: 20
+  trapSettingAmount: 0
