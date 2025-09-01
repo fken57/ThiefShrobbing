@@ -30,7 +30,7 @@ public class HPManager : MonoBehaviour
         if (currentHP <= 0)
         {
             Debug.Log("HPが0になりました。ゲームオーバーです。");
-            GameManager.Instance.isGameOver = true;
+            GameManager.Instance.GameOver();
         }
     }
 }

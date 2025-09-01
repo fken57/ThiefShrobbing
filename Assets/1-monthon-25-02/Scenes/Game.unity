@@ -963,14 +963,6 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1957430491}
-    - target: {fileID: 6298331758864714204, guid: 29989025cb497ee4b90f80725e339e93, type: 3}
-      propertyPath: specialPosition1.y
-      value: 23
-      objectReference: {fileID: 0}
-    - target: {fileID: 6298331758864714204, guid: 29989025cb497ee4b90f80725e339e93, type: 3}
-      propertyPath: specialPosition3.y
-      value: 23
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
