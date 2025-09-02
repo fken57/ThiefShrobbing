@@ -21,6 +21,7 @@ public class PlayerXController : MonoBehaviour
     private GameObject ExitObject = null;//プレイヤーが触れているExitオブジェクト
     public event Action<TreasureBase> OnTreasureEntered;//宝に触れたイベント
     public event Action<TreasureBase> OnTreasureExited;//宝から離れたイベント
+    [SerializeField] GameObject stealVFX;
     void Start()
     {
         XAction = InputSystem.actions["Interact"];
@@ -68,6 +69,9 @@ public class PlayerXController : MonoBehaviour
                 int treasureScore = currentTreasure.GetValue();
                 //ScoreManagerのAddScoreを呼び出し
                 ScoreManager.Instance.AddScore(treasureScore);
+                //Effect
+                var stealEffect = Instantiate(stealVFX, transform.position, Quaternion.identity);
+                Destroy(stealEffect, 2);
                 Destroy(currentTreasure.gameObject);
                 stealTime = 0;
                 currentTreasure = null;
