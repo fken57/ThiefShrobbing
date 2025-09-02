@@ -9,7 +9,7 @@ public class RandomSpawnManager : MonoBehaviour
     [SerializeField] int stageHeight = 30;
     [SerializeField] int stageWidth = 56;
     private int lastDifficulty = 0;
-    [SerializeField] float spawnRadius = 10f;
+    [SerializeField] float spawnRadius = 20f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

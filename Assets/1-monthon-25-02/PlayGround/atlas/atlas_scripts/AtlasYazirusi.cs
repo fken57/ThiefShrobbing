@@ -37,7 +37,7 @@ public class AtlasYazirusi : MonoBehaviour
         //エンターキーで決定
         if (Input.GetKeyDown(KeyCode.Return))
         {
-            SceneManager.LoadScene("atlas");
+            SceneManager.LoadScene("Game");
         }
     }
 }
