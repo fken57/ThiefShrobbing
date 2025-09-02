@@ -270,6 +270,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bgmClip: {fileID: 0}
+  SEtest: {fileID: 0}
 --- !u!1 &904863606
 GameObject:
   m_ObjectHideFlags: 0
@@ -315,6 +316,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bgmClip: {fileID: 8300000, guid: 9869d8b34da5aef469d6a288993c77f5, type: 3}
+  SEtest: {fileID: 8300000, guid: 6e07cb139c67e734c8f53ed774606e43, type: 3}
 --- !u!1 &1207838878
 GameObject:
   m_ObjectHideFlags: 0

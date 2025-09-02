@@ -437,6 +437,7 @@ MonoBehaviour:
   bullet: {fileID: 0}
   bulletOutTransform: {fileID: 304674661706272399}
   shootTakeTime: 0.5
+  LaunchGunfireSE: {fileID: 8300000, guid: 0130a341a3f5fc44a9560479f421baca, type: 3}
 --- !u!1 &9107466244746672273
 GameObject:
   m_ObjectHideFlags: 0

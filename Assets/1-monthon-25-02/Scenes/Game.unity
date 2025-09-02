@@ -646,6 +646,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GunSystem
       objectReference: {fileID: 0}
+    - target: {fileID: 8858719321610143909, guid: 464c3eb6a4a16f54fa0fc7d8fc8d4425, type: 3}
+      propertyPath: LaunchGunfireSE
+      value: 
+      objectReference: {fileID: 8300000, guid: 0130a341a3f5fc44a9560479f421baca, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

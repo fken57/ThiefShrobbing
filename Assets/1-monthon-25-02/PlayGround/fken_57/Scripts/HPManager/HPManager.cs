@@ -5,6 +5,8 @@ public class HPManager : MonoBehaviour
     public int maxHP = 100;
     public int currentHP;
     public static HPManager Instance { get; private set; }
+    [SerializeField] AudioClip PlayerDeathSE;
+    private bool PlayerDeathSECount = true;
     private void Awake()
     {
         // 初期HPを設定
@@ -29,6 +31,13 @@ public class HPManager : MonoBehaviour
     {
         if (currentHP <= 0)
         {
+            if (PlayerDeathSECount)
+            {
+                //デスした時のSEをながす
+                AudioManager.Instance.PlaySfx(PlayerDeathSE);
+                PlayerDeathSECount = false;
+            }
+
             Debug.Log("HPが0になりました。ゲームオーバーです。");
             GameManager.Instance.GameOver();
         }
