@@ -1,18 +1,40 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class TreasureBase : MonoBehaviour
 {
     [SerializeField] float openingTime;
     [SerializeField] int value;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] GameObject treasureUI;
+    private PlayerXController player;
+    [SerializeField] Sprite[] treasureSprites;//インスペクターのリストにイラストを入れてね
+    [SerializeField] Image treasureImage;
+    private int treasureNum;
+    protected virtual void Start()
     {
-        //値の確認用
-        Debug.Log("openingTimeは" + GetOpeningTime());
-        Debug.Log("valueは" + GetValue());
+        treasureUI.SetActive(false);
+        player = FindObjectOfType<PlayerXController>();
+        player.OnTreasureEntered += HandleTreasureEntered;//イベントを購読。イベントが発火されたら以下のHandleを実行
+        player.OnTreasureExited += HandleTreasureExited;
+        Debug.Log("購読しています");
+        if (treasureSprites.Length > 0)
+        {
+            treasureNum = Random.Range(0, treasureSprites.Length);//intの時は最大値は含まれない（(0,1)なら必ず0を返す）
+            if (treasureSprites[treasureNum] != null)
+            {
+                treasureImage.sprite = treasureSprites[treasureNum];
+            }
+            else
+            {
+                Debug.LogError("treasureSpritesのElement" + treasureNum + "がNoneです");
+            }
+        }
+        else
+        {
+            Debug.LogError("treasureSpritesがList is emptyになっています");
+        }
     }
 
-    // Update is called once per frame
     void Update()
     {
 
@@ -24,5 +46,19 @@ public class TreasureBase : MonoBehaviour
     public int GetValue()
     {
         return value;
+    }
+    void HandleTreasureEntered(TreasureBase treasure)
+    {
+        if (treasure == this)
+        {
+            treasureUI.SetActive(true);
+        }
+    }
+    void HandleTreasureExited(TreasureBase treasure)
+    {
+        if (treasure == this)
+        {
+            treasureUI.SetActive(false);
+        }
     }
 }
