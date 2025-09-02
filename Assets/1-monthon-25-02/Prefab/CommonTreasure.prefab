@@ -245,8 +245,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 527751414367769119, guid: cea1ab057c38e4dd9b5c1ac6f50c818f, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -289,7 +289,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0.04, y: 0.04}
   m_SizeDelta: {x: 0.5, y: 0.5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6605540478268460031
@@ -313,14 +313,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0, b: 0, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: -1142742950000211748, guid: 95fe683d4d2d54e729c3fbb9456d4d4c, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -435,7 +435,14 @@ MonoBehaviour:
   openingTime: 0.5
   value: 100
   treasureUI: {fileID: 3174847647625790326}
-  player: {fileID: 0}
+  treasureSprites:
+  - {fileID: -1142742950000211748, guid: 95fe683d4d2d54e729c3fbb9456d4d4c, type: 3}
+  - {fileID: -8912476915588079290, guid: eaadca455efc2428e8a353997bd6dfa9, type: 3}
+  - {fileID: 8501616556350109620, guid: 24d5bdad4b2d34e88a33ec0e7e65cf8c, type: 3}
+  - {fileID: 4935510494980648030, guid: 92eb106a39f7d413a9fe7f5f42764403, type: 3}
+  - {fileID: -2145413194078244725, guid: 90b71d59a3bdf467d81f82a3f8cd2bd0, type: 3}
+  - {fileID: 7669081375135078205, guid: 9aab41425bd074e9384c618b79dd1641, type: 3}
+  treasureImage: {fileID: 2157897567846058184}
 --- !u!61 &6867874241476919645
 BoxCollider2D:
   m_ObjectHideFlags: 0
