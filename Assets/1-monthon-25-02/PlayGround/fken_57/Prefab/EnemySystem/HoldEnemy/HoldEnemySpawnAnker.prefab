@@ -49,6 +49,8 @@ MonoBehaviour:
   vfx_CameraDetect: {fileID: 0}
   isDetectedByCamera: 0
   detectionInterval: 10
+  CameraSirenSE: {fileID: 8300000, guid: 2ad67b249d1a59f459f0fa95332cb1e7, type: 3}
+  DoorOpenSE: {fileID: 8300000, guid: 6e07cb139c67e734c8f53ed774606e43, type: 3}
 --- !u!1 &1982389222939686334
 GameObject:
   m_ObjectHideFlags: 0

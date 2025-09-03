@@ -21,6 +21,10 @@ public class PlayerXController : MonoBehaviour
     private GameObject ExitObject = null;//プレイヤーが触れているExitオブジェクト
     public event Action<TreasureBase> OnTreasureEntered;//宝に触れたイベント
     public event Action<TreasureBase> OnTreasureExited;//宝から離れたイベント
+    [SerializeField] AudioClip PlayerHideSE;
+    [SerializeField] AudioClip PlayerStealSE;
+    [SerializeField] GameObject stealVFX;
+    [SerializeField] GameObject hideVFX;
     void Start()
     {
         XAction = InputSystem.actions["Interact"];
@@ -68,9 +72,15 @@ public class PlayerXController : MonoBehaviour
                 int treasureScore = currentTreasure.GetValue();
                 //ScoreManagerのAddScoreを呼び出し
                 ScoreManager.Instance.AddScore(treasureScore);
+                //Effect
+                var stealEffect = Instantiate(stealVFX, transform.position, Quaternion.identity);
+                Destroy(stealEffect, 2);
                 Destroy(currentTreasure.gameObject);
                 stealTime = 0;
                 currentTreasure = null;
+                
+                //盗んだものを取得した時のSEをながす
+                AudioManager.Instance.PlaySfx(PlayerStealSE);
             }
         }
         else
@@ -99,6 +109,9 @@ public class PlayerXController : MonoBehaviour
         if (HideSpace != null && XAction.WasPressedThisFrame())
         {
             Debug.Log("隠れる処理を実行します");
+            //Effect処理
+            var hideEffect = Instantiate(hideVFX, transform.position, Quaternion.identity);
+            Destroy(hideEffect, 2);
             //プレイヤーの位置座標を取得
             HidePosition = transform.position;
             //隠れ中は物理演算を無効化する
@@ -109,6 +122,9 @@ public class PlayerXController : MonoBehaviour
             HidingSpace = HideSpace;
             HideSpace = null;
             //ここにHidingSpaceのスプライト変更処理（するなら）を記述
+            
+            //かくれたときのSEをながす
+            AudioManager.Instance.PlaySfx(PlayerHideSE);
             //WasPressedThisFrameの影響で同フレーム内に隠れ解除も動いてしまうので、一旦return
             return;
         }
