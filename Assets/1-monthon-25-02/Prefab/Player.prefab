@@ -147,6 +147,8 @@ MonoBehaviour:
   hideableTime: 5
   PlayerHideSE: {fileID: 8300000, guid: 262104ec7663e4d4d99853f8d727b0dc, type: 3}
   PlayerStealSE: {fileID: 8300000, guid: 89d74a5e9934f2143bf75cf5abd54687, type: 3}
+  stealVFX: {fileID: 2790104463542372937, guid: 4f303c19387034f4dba323365724f97c, type: 3}
+  hideVFX: {fileID: 6533957663979417943, guid: a6263fc4849eb4aeaa62f7dd9d36d373, type: 3}
 --- !u!114 &4834078700071321136
 MonoBehaviour:
   m_ObjectHideFlags: 0
