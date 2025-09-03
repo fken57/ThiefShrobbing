@@ -6,11 +6,14 @@ public class HPManager : MonoBehaviour
     public int currentHP;
     public static HPManager Instance { get; private set; }
     [SerializeField] AudioClip PlayerDeathSE;
+    [SerializeField] AudioClip PlayerDamageSE;
     private bool PlayerDeathSECount = true;
+    private int previousHP;
     private void Awake()
     {
         // 初期HPを設定
         currentHP = maxHP;
+        previousHP = currentHP;
         if (Instance == null)
         {
             Instance = this;
@@ -40,6 +43,14 @@ public class HPManager : MonoBehaviour
 
             Debug.Log("HPが0になりました。ゲームオーバーです。");
             GameManager.Instance.GameOver();
+        }
+        else
+        {
+            if (currentHP < previousHP)
+            {
+                AudioManager.Instance.PlaySfx(PlayerDamageSE);
+                previousHP = currentHP;
+            }
         }
     }
 }

@@ -64,6 +64,7 @@
     <Compile Include="Assets\1-monthon-25-02\Scripts\PlayerMoveController.cs" />
     <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\EnemySystem\GunEnemy\GunEnemyBase.cs" />
     <Compile Include="Assets\1-monthon-25-02\PlayGround\aspara\scripts-aspara\XTriggerRotate.cs" />
+    <Compile Include="Assets\1-monthon-25-02\PlayGround\aspara\scripts-aspara\TreasureUIManager.cs" />
     <Compile Include="Assets\1-monthon-25-02\PlayGround\Fujitake\Scripts\CameraController.cs" />
     <Compile Include="Assets\1-monthon-25-02\PlayGround\atlas\atlas_scripts\AtlasTitleScript.cs" />
     <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\EnemySystem\TraqingCamera\CameraSearch.cs" />
