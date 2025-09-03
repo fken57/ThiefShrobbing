@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &794679229836978805
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3148574165018187322}
+  m_Layer: 0
+  m_Name: TrapEnenySE
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3148574165018187322
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 794679229836978805}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8886906012080829128}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1865062584310808752
 GameObject:
   m_ObjectHideFlags: 0
@@ -445,6 +476,7 @@ Transform:
   - {fileID: 4249183467297794705}
   - {fileID: 1219755726717191900}
   - {fileID: 8122938235290822495}
+  - {fileID: 3148574165018187322}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &4314377821848092740
@@ -538,3 +570,4 @@ MonoBehaviour:
   trapEnemyTransform: {fileID: 8886906012080829128}
   trapDamage: 20
   trapSettingAmount: 0
+  SettingTrapSE: {fileID: 8300000, guid: f09bd623fd14bca46a5d67c4a24234fe, type: 3}

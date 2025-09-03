@@ -173,7 +173,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 259149284417189809, guid: a21be5343f2d6b34d939a75e598a30c8, type: 3}
       propertyPath: gridHeight
-      value: 30
+      value: 31
       objectReference: {fileID: 0}
     - target: {fileID: 5712840683181059206, guid: a21be5343f2d6b34d939a75e598a30c8, type: 3}
       propertyPath: trap

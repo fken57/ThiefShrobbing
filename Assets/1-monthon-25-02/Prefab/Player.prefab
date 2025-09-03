@@ -809,6 +809,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHP: 100
   currentHP: 0
+  PlayerDeathSE: {fileID: 8300000, guid: e5a652078360b8642a71790dc28baaf9, type: 3}
+  PlayerDamageSE: {fileID: 0}
 --- !u!1 &6781902505632094570
 GameObject:
   m_ObjectHideFlags: 0
