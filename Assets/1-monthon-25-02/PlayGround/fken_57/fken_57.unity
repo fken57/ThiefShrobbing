@@ -558,6 +558,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5149130198926685527, guid: e99eaaae8057bb84bb239f7201afcff7, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5149130198926685527, guid: e99eaaae8057bb84bb239f7201afcff7, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5149130198926685527, guid: e99eaaae8057bb84bb239f7201afcff7, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6176948363834958421, guid: e99eaaae8057bb84bb239f7201afcff7, type: 3}
       propertyPath: m_Name
       value: TrapSystem

@@ -141,6 +141,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7872512782743372146, guid: 7fa6f32d3a5b41a499ff461bcf88e417, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -2613247888821195678, guid: 3a4585cacc7b11540ba2213ef5d8f8ae, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -172,6 +176,14 @@ PrefabInstance:
       propertyPath: mover
       value: 
       objectReference: {fileID: 203915466978541068}
+    - target: {fileID: 7748641355997422262, guid: ee43760808d2b1640be454d31da090df, type: 3}
+      propertyPath: gridWidth
+      value: 56
+      objectReference: {fileID: 0}
+    - target: {fileID: 7748641355997422262, guid: ee43760808d2b1640be454d31da090df, type: 3}
+      propertyPath: gridHeight
+      value: 31
+      objectReference: {fileID: 0}
     - target: {fileID: 8504217177529498708, guid: ee43760808d2b1640be454d31da090df, type: 3}
       propertyPath: m_Name
       value: BombEnemy
@@ -288,7 +300,7 @@ Animator:
   m_GameObject: {fileID: 5841341865794773406}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: d3ac94a75b60e5e47b0ea0dfd02a8658, type: 2}
+  m_Controller: {fileID: 9100000, guid: cf1ff5c460bc8f04aa264d9573bb149f, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
