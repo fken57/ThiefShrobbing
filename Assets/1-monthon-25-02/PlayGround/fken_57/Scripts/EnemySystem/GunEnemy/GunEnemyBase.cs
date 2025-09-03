@@ -13,7 +13,6 @@ public class GunEnemyBase : ChaseEnemyBase, IDamageble, IShootble
     private Transform playerTransform;
     private float _Timer = 0f;
     public bool isGunEnemyShooting { get; private set; } = false;
-    [SerializeField] AudioClip LaunchGunfireSE;
     void Start()
     {
 
@@ -80,9 +79,6 @@ public class GunEnemyBase : ChaseEnemyBase, IDamageble, IShootble
         // プレイヤーの方向に向けて銃弾を飛ばす
         // Rigidbodyの速度はVector3で指定するため、Vector2からVector3にキャストするか、最初からVector3で計算する
         shotObj.GetComponent<Rigidbody2D>().linearVelocity = bulletDirection * ballSpeed;
-        
-        //銃打った時のSEをながす
-        AudioManager.Instance.PlaySfx(LaunchGunfireSE);
     }
 
     IEnumerator ShootIntervalCoroutine()

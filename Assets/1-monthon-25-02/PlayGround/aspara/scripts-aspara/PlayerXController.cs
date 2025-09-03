@@ -23,6 +23,8 @@ public class PlayerXController : MonoBehaviour
     public event Action<TreasureBase> OnTreasureExited;//宝から離れたイベント
     [SerializeField] AudioClip PlayerHideSE;
     [SerializeField] AudioClip PlayerStealSE;
+    [SerializeField] GameObject stealVFX;
+    [SerializeField] GameObject hideVFX;
     void Start()
     {
         XAction = InputSystem.actions["Interact"];

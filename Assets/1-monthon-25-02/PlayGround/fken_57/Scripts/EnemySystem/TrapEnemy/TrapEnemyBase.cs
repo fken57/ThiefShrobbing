@@ -11,7 +11,6 @@ public class TrapEnemyBase : MonoBehaviour, IDamageble
     public int trapSettingAmount = 0;
     private float _trapSetInterval = 0;
     public bool isTrapEnemyTrapping { get; private set; } = false;
-    [SerializeField] AudioClip SettingTrapSE;
 
     // trapLocationをクラスのフィールドとして宣言
     private Vector3 trapLocation;
@@ -33,9 +32,6 @@ public class TrapEnemyBase : MonoBehaviour, IDamageble
             StartCoroutine(TrapSettingCoroutine());
             trapSettingAmount += 1;
             _trapSetInterval = 0;
-            
-            //トラップが置かれた時のSEを流す
-            AudioManager.Instance.PlaySfx(SettingTrapSE);
         }
     }
 
