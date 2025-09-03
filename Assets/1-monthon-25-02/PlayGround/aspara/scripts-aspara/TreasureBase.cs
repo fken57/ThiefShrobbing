@@ -10,6 +10,8 @@ public class TreasureBase : MonoBehaviour
     [SerializeField] Sprite[] treasureSprites;//インスペクターのリストにイラストを入れてね
     [SerializeField] Image treasureImage;
     private int treasureNum;
+    [SerializeField] GameObject treasureVFX;
+    private GameObject treasureEffect;
     protected virtual void Start()
     {
         treasureUI.SetActive(false);
@@ -33,6 +35,7 @@ public class TreasureBase : MonoBehaviour
         {
             Debug.LogError("treasureSpritesがList is emptyになっています");
         }
+        treasureEffect = Instantiate(treasureVFX, transform.position, Quaternion.identity);
     }
 
     void Update()
@@ -60,5 +63,9 @@ public class TreasureBase : MonoBehaviour
         {
             treasureUI.SetActive(false);
         }
+    }
+    void OnDestroy()
+    {
+        Destroy(treasureEffect);
     }
 }

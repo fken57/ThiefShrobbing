@@ -124,7 +124,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.8784314, g: 0.5882353, b: 0.21960784, a: 1}
+  m_Color: {r: 0.39215687, g: 0.39215687, b: 0.39215687, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -154,6 +154,7 @@ MonoBehaviour:
   - {fileID: -7524873818403696761, guid: 7ea95616f3e9f448b88bfeb8ff6f624a, type: 3}
   - {fileID: 1098539491668855324, guid: abef54636bfb34f2ba9d7f3acb8fa203, type: 3}
   treasureImage: {fileID: 7622926965817398863}
+  treasureVFX: {fileID: 8701785727675047832, guid: 174f41a71a75a40e59351b934d82a0ea, type: 3}
 --- !u!61 &6059760944294208356
 BoxCollider2D:
   m_ObjectHideFlags: 0
