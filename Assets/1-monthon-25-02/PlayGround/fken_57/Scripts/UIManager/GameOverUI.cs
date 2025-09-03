@@ -1,10 +1,13 @@
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 public class GameOverUI : MonoBehaviour
 {
     [SerializeField] Button restartButton;
     [SerializeField] Button titleButton;
+    [SerializeField] TMP_Text gameResultText;
+    [SerializeField] TMP_Text scoreText;
     // Start is called 
     // once before the first execution of Update after the MonoBehaviour is created
 
@@ -26,4 +29,22 @@ public class GameOverUI : MonoBehaviour
             });
         }
     }
+
+    public void SetGameResultText(string result)
+    {
+        if (gameResultText != null)
+        {
+            gameResultText.text = result;
+        }
+    }
+
+    public void SetScoreText(int score)
+    {
+        if (scoreText != null)
+        {
+            scoreText.text = "Score: " + score.ToString();
+        }
+    }
+
+    public void Bouns
 }

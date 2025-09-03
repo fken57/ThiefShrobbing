@@ -46,6 +46,8 @@ public class GameUIManager : MonoBehaviour
         if (GameManager.Instance.isGameOver)
         {
             gameOverUI.gameObject.SetActive(true);
+            gameOverUI.SetGameResultText(GameManager.Instance.isPlayerWin ? "You Win!" : "Dead");
+            gameOverUI.SetScoreText(ScoreManager.Instance.sumScore);
         }
         else
         {
