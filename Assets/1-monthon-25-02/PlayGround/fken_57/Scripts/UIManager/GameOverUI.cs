@@ -8,6 +8,7 @@ public class GameOverUI : MonoBehaviour
     [SerializeField] Button titleButton;
     [SerializeField] TMP_Text gameResultText;
     [SerializeField] TMP_Text scoreText;
+    [SerializeField] GameObject bonusText;
     // Start is called 
     // once before the first execution of Update after the MonoBehaviour is created
 
@@ -46,5 +47,8 @@ public class GameOverUI : MonoBehaviour
         }
     }
 
-    public void Bouns
+    public void BonusText()
+    {
+        bonusText.SetActive(true);
+    }
 }

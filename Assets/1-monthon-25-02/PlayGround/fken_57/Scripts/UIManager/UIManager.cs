@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using UnityEngine.EventSystems;
+using System.Collections;
 using System;
 
 public class GameUIManager : MonoBehaviour
@@ -48,11 +50,26 @@ public class GameUIManager : MonoBehaviour
             gameOverUI.gameObject.SetActive(true);
             gameOverUI.SetGameResultText(GameManager.Instance.isPlayerWin ? "You Win!" : "Dead");
             gameOverUI.SetScoreText(ScoreManager.Instance.sumScore);
+            if(GameManager.Instance.isPlayerWin)
+            {
+                StartCoroutine(StopForBonusText());
+            }
         }
         else
         {
             gameOverUI.gameObject.SetActive(false);
         }
     }
-    
+
+    IEnumerator StopForBonusText()
+    {
+        float timer = 0f;
+        float waitTime = 2f;
+        while (timer < waitTime)
+        {
+            timer += Time.unscaledDeltaTime;
+            yield return null;
+        }
+        gameOverUI.BonusText();
+    }
 }
