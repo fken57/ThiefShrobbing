@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8993440252192111261}
-  - component: {fileID: 6511732812027199232}
+  - component: {fileID: 6423332149550430092}
   m_Layer: 0
   m_Name: TreasureUIManager
   m_TagString: Untagged
@@ -32,7 +32,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 985580446072516678}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6511732812027199232
+--- !u!114 &6423332149550430092
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -44,6 +44,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 996c1fa400216432a85f31316a0d213c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  treasureImage: {fileID: 7622926965817398863}
+  pxc: {fileID: 0}
 --- !u!1 &1433266715717911603
 GameObject:
   m_ObjectHideFlags: 0
@@ -343,11 +345,11 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_Sprite: {fileID: -5007463270203411205, guid: 2359a3e47d05a47e2abfc52a3df79bd2, type: 3}
-  m_Type: 0
+  m_Type: 3
   m_PreserveAspect: 0
   m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
+  m_FillMethod: 1
+  m_FillAmount: 0
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
