@@ -22,6 +22,7 @@ public class PlayerXController : MonoBehaviour
     public event Action<TreasureBase> OnTreasureEntered;//宝に触れたイベント
     public event Action<TreasureBase> OnTreasureExited;//宝から離れたイベント
     [SerializeField] GameObject stealVFX;
+    [SerializeField] GameObject hideVFX;
     void Start()
     {
         XAction = InputSystem.actions["Interact"];
@@ -103,6 +104,9 @@ public class PlayerXController : MonoBehaviour
         if (HideSpace != null && XAction.WasPressedThisFrame())
         {
             Debug.Log("隠れる処理を実行します");
+            //Effect処理
+            var hideEffect = Instantiate(hideVFX, transform.position, Quaternion.identity);
+            Destroy(hideEffect, 2);
             //プレイヤーの位置座標を取得
             HidePosition = transform.position;
             //隠れ中は物理演算を無効化する
