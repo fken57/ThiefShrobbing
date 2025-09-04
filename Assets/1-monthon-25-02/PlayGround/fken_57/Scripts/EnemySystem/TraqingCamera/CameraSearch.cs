@@ -18,7 +18,7 @@ public class CameraSearch : MonoBehaviour
         }
         else
         {
-            Debug.Log("プレイヤーが見つかりません");
+            //Debug.Log("プレイヤーが見つかりません");
             holdEnemyAnker.isDetectedByCamera = false;
         }
     }
@@ -75,7 +75,7 @@ public class CameraSearch : MonoBehaviour
             else
             {
                 // レイキャストが障害物に当たった場合
-                Debug.Log("障害物に遮られています");
+                //Debug.Log("障害物に遮られています");
                 return false;
             }
         }

@@ -51,7 +51,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c13bdde2f75f384185fda987f767661, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 1
+  moveSpeed: 2
   tileSize: 1
   rb2D: {fileID: 4526307349259690734}
 --- !u!61 &6061033090796774969
@@ -149,7 +149,8 @@ MonoBehaviour:
   bullet: {fileID: 0}
   bulletOutTransform: {fileID: 9083955296008206051}
   shootTakeTime: 0.5
-  LaunchGunfireSE: {fileID: 8300000, guid: 0130a341a3f5fc44a9560479f421baca, type: 3}
+  shootPointTransform: {fileID: 0}
+  vfx_GunShot: {fileID: 0}
 --- !u!1 &1757029936113234650
 GameObject:
   m_ObjectHideFlags: 0

@@ -318,7 +318,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   hideSlider: {fileID: 8822626290401746861}
-  pxc: {fileID: 0}
   canvasGroup: {fileID: 6380423452790378035}
 --- !u!1 &3761212406480856477
 GameObject:
@@ -609,7 +608,7 @@ GameObject:
   m_Component:
   - component: {fileID: 999398615205139800}
   - component: {fileID: 8412448766264850340}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: PlayerHideablePlace
   m_TagString: Untagged
   m_Icon: {fileID: 0}

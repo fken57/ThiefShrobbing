@@ -54,7 +54,29 @@ public class GridManager : MonoBehaviour
 
         foreach (GameObject obs in obstacles)
         {
-            obstaclePositions.Add(WorldToGrid(obs.transform.position));
+            Collider2D collider = obs.GetComponent<Collider2D>();
+            if (collider != null)
+            {
+                Bounds bounds = collider.bounds;
+                
+                // 障害物の境界が占めるグリッドの最小座標と最大座標を計算
+                // WorldToGridがVector2Intを返すように変更
+                Vector2Int minGrid = WorldToGrid(bounds.min);
+                Vector2Int maxGrid = WorldToGrid(bounds.max);
+
+                // 障害物が占めるすべてのグリッド座標をobstaclePositionsに追加
+                for (int x = minGrid.x+1; x <= maxGrid.x; x++)
+                {
+                    for (int y = minGrid.y+1; y <= maxGrid.y; y++)
+                    {
+                        Vector2Int pos = new Vector2Int(x, y);
+                        if (!obstaclePositions.Contains(pos))
+                        {
+                            obstaclePositions.Add(pos);
+                        }
+                    }
+                }
+            }
         }
 
         // グリッドマップを生成
@@ -126,6 +148,7 @@ public class GridManager : MonoBehaviour
             if (path != null)
             {
                 Debug.Log("Random path found! Path length: " + path.Count);
+                List
                 mover?.SetPath(path);
             }
             else
@@ -172,6 +195,7 @@ public class GridManager : MonoBehaviour
     /// </summary>
     Vector2Int WorldToGrid(Vector3 worldPosition)
     {
+        // Mathf.FloorToInt で切り捨てを行い、グリッドの左下を基準に座標を計算
         int gridX = Mathf.FloorToInt(worldPosition.x / tileSize);
         int gridY = Mathf.FloorToInt(worldPosition.y / tileSize);
 
@@ -212,14 +236,17 @@ public class GridManager : MonoBehaviour
             string row = "";
             for (int x = 0; x < width; x++)
             {
-                if (x == playerGridPos.x && y == playerGridPos.y)
+                Vector2Int currentGridPos = new Vector2Int(x, y);
+
+                if (currentGridPos == playerGridPos)
                 {
                     row += "P ";
                 }
-                else if (x == enemyGridPos.x && y == enemyGridPos.y)
+                else if (currentGridPos == enemyGridPos)
                 {
                     row += "E ";
                 }
+                // map配列の値を参照して障害物かどうかを判定
                 else if (map[x, y] == 1)
                 {
                     row += "# ";

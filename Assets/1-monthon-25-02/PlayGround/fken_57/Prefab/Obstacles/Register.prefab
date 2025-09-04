@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6524569502897056575}
   m_Layer: 0
   m_Name: Register
-  m_TagString: Untagged
+  m_TagString: Obstacle
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -28,7 +28,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 21.6846, y: 7.464642, z: 0}
-  m_LocalScale: {x: 2, y: 1, z: 1}
+  m_LocalScale: {x: 3, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3002950887189142480}
@@ -149,7 +149,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4206032155181311157, guid: 1ccaf1c0c98654f669bad723bd7b9bf1, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.5
+      value: 0.25
       objectReference: {fileID: 0}
     - target: {fileID: 4206032155181311157, guid: 1ccaf1c0c98654f669bad723bd7b9bf1, type: 3}
       propertyPath: m_LocalPosition.x

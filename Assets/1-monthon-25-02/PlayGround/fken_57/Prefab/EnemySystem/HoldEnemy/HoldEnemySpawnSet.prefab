@@ -52,11 +52,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8726016572542721552, guid: b00bd8c3a969d5f42bf7bf71894aa68a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 30
+      value: 29
       objectReference: {fileID: 0}
     - target: {fileID: 8726016572542721552, guid: b00bd8c3a969d5f42bf7bf71894aa68a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.0668095
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 8726016572542721552, guid: b00bd8c3a969d5f42bf7bf71894aa68a, type: 3}
       propertyPath: m_LocalRotation.w
@@ -138,7 +138,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 193638787492588137, guid: a4bedfa4e87db6049b3083095722f28d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 29
+      value: 28
       objectReference: {fileID: 0}
     - target: {fileID: 193638787492588137, guid: a4bedfa4e87db6049b3083095722f28d, type: 3}
       propertyPath: m_LocalPosition.z
@@ -243,6 +243,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3470976948006995391, guid: 2d1f5c9bc34620543bf5a796f974603d, type: 3}
+      propertyPath: moveSpeed
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3470976948006995391, guid: 2d1f5c9bc34620543bf5a796f974603d, type: 3}
+      propertyPath: EnemyDistanceThreshold
+      value: 0.02
+      objectReference: {fileID: 0}
     - target: {fileID: 4408520695778537933, guid: 2d1f5c9bc34620543bf5a796f974603d, type: 3}
       propertyPath: m_Name
       value: HoldEnemy
@@ -250,6 +258,14 @@ PrefabInstance:
     - target: {fileID: 4408520695778537933, guid: 2d1f5c9bc34620543bf5a796f974603d, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9203479464985360981, guid: 2d1f5c9bc34620543bf5a796f974603d, type: 3}
+      propertyPath: gridHeight
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 9203479464985360981, guid: 2d1f5c9bc34620543bf5a796f974603d, type: 3}
+      propertyPath: intervalTime
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
