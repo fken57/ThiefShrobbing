@@ -154,8 +154,11 @@ MonoBehaviour:
     m_SingletonActionBindings: []
     m_Flags: 0
   HideableTime: 5
+  PlayerHideSE: {fileID: 0}
+  PlayerStealSE: {fileID: 0}
   stealVFX: {fileID: 2790104463542372937, guid: 4f303c19387034f4dba323365724f97c, type: 3}
   hideVFX: {fileID: 6533957663979417943, guid: a6263fc4849eb4aeaa62f7dd9d36d373, type: 3}
+  treasureContent: {fileID: 1305957118450782923, guid: 0faad414d4f284d5a9f36750428a0229, type: 3}
 --- !u!114 &4834078700071321136
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -240,7 +243,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
   m_Type: 3
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -327,7 +330,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
   m_Type: 3
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -755,7 +758,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: -3655909530771561230, guid: 23b18924b9af24db5a38250ac9d7cdb6, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -809,8 +812,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHP: 100
   currentHP: 0
-  PlayerDeathSE: {fileID: 8300000, guid: e5a652078360b8642a71790dc28baaf9, type: 3}
-  PlayerDamageSE: {fileID: 0}
 --- !u!1 &6781902505632094570
 GameObject:
   m_ObjectHideFlags: 0
@@ -944,7 +945,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1

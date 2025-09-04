@@ -2,6 +2,7 @@ using UnityEditor.Rendering.LookDev;
 using UnityEditor.Tilemaps;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 using System;
 
 public class PlayerXController : MonoBehaviour
@@ -26,6 +27,8 @@ public class PlayerXController : MonoBehaviour
     [SerializeField] GameObject stealVFX;
     [SerializeField] GameObject hideVFX;
     public float RequiredTime{ get; private set; }//外部からの取得用
+    public GameObject CurrentContent{ get; private set; }
+    [SerializeField] GameObject treasureContent;
     void Start()
     {
         XAction = InputSystem.actions["Interact"];
@@ -84,6 +87,18 @@ public class PlayerXController : MonoBehaviour
                 //Effect
                 var stealEffect = Instantiate(stealVFX, transform.position, Quaternion.identity);
                 Destroy(stealEffect, 2);
+                //TreasureImageを残存させて見せる処理
+                var target = currentTreasure.gameObject.transform.Find("TreasureUI/TreasureCanvas/Bubble/Treasure");
+                if (target != null)
+                {
+                    CurrentContent = target.gameObject;
+                    Debug.Log("currentContentを取得");
+                }
+                else
+                {
+                    Debug.Log("currentContent取得失敗");
+                }
+                Instantiate(treasureContent, CurrentContent.transform.position, Quaternion.identity);
                 Destroy(currentTreasure.gameObject);
                 StealTime = 0;
                 currentTreasure = null;
