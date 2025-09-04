@@ -15,26 +15,29 @@ public class XUI : MonoBehaviour
 
     void Update()
     {
-        //Xボタンが効く何かに触れている時
-        if (pxc.IsXAvaliable())
+        if (!GameManager.Instance.isGameOver)
         {
-            if (alpha == 0)
+            //Xボタンが効く何かに触れている時
+            if (pxc.IsXAvaliable())
             {
-                alpha = 1;//Xボタンを表示する
+                if (alpha == 0)
+                {
+                    alpha = 1;//Xボタンを表示する
+                }
+                if (pxc.XAction.IsPressed())
+                {
+                    backGround.color = new Color(0.4f, 0.4f, 0.4f, 1f);
+                }
+                else
+                {
+                    backGround.color = new Color(0.7f, 0.7f, 0.7f, 1f);
+                }
             }
-            if (pxc.XAction.IsPressed())
+            else if (alpha != 0)
             {
-                backGround.color = new Color(0.4f, 0.4f, 0.4f, 1f);
+                alpha = 0;//Xボタンを消す
             }
-            else
-            {
-                backGround.color = new Color(0.7f, 0.7f, 0.7f, 1f);
-            }
+            canvasGroup.alpha = alpha;//値の反映
         }
-        else if (alpha != 0)
-        {
-            alpha = 0;//Xボタンを消す
-        }
-        canvasGroup.alpha = alpha;//値の反映
     }
 }

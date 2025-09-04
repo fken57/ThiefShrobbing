@@ -36,10 +36,13 @@ public class PlayerXController : MonoBehaviour
     }
     void Update()
     {
-        StealTreasure();
-        PlayerHide();
-        Exit();
-        IsXAvaliable();
+        if (!GameManager.Instance.isGameOver)
+        {
+            StealTreasure();
+            PlayerHide();
+            Exit();
+            IsXAvaliable();
+        }
     }
     void StealTreasure()
     {
