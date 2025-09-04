@@ -85,7 +85,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 0.6, y: 1}
   m_EdgeRadius: 0
 --- !u!50 &3588249597320681157
 Rigidbody2D:
@@ -158,6 +158,8 @@ MonoBehaviour:
   PlayerStealSE: {fileID: 8300000, guid: e3f7d5646a36f344d8a5d7fa4d7ad884, type: 3}
   stealVFX: {fileID: 2790104463542372937, guid: 4f303c19387034f4dba323365724f97c, type: 3}
   hideVFX: {fileID: 6533957663979417943, guid: a6263fc4849eb4aeaa62f7dd9d36d373, type: 3}
+  treasureContent: {fileID: 1305957118450782923, guid: 0faad414d4f284d5a9f36750428a0229, type: 3}
+  hideCoolTime: 10
 --- !u!114 &4834078700071321136
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -242,7 +244,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
   m_Type: 3
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -329,7 +331,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
   m_Type: 3
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -508,7 +510,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 20
   m_TargetDisplay: 0
 --- !u!114 &1173584829376830456
 MonoBehaviour:
@@ -757,7 +759,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: -3655909530771561230, guid: 23b18924b9af24db5a38250ac9d7cdb6, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -946,7 +948,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1

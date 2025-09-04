@@ -200,7 +200,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   treasureImage: {fileID: 1666806554733044172}
-  pxc: {fileID: 0}
 --- !u!1 &7056628999279721349
 GameObject:
   m_ObjectHideFlags: 0
@@ -269,7 +268,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: 527751414367769119, guid: cea1ab057c38e4dd9b5c1ac6f50c818f, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -344,7 +343,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: -6589501219960322046, guid: 7e6a73fdf4c97483c9dbbf152959ffb1, type: 3}
   m_Type: 3
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 1
   m_FillAmount: 0
@@ -445,7 +444,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 20
   m_TargetDisplay: 0
 --- !u!114 &7805436590481349157
 MonoBehaviour:

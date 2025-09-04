@@ -45,7 +45,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   treasureImage: {fileID: 7622926965817398863}
-  pxc: {fileID: 0}
 --- !u!1 &1433266715717911603
 GameObject:
   m_ObjectHideFlags: 0
@@ -152,9 +151,11 @@ MonoBehaviour:
   value: 400
   treasureUI: {fileID: 5836422015558534564}
   treasureSprites:
-  - {fileID: -5007463270203411205, guid: 2359a3e47d05a47e2abfc52a3df79bd2, type: 3}
-  - {fileID: -7524873818403696761, guid: 7ea95616f3e9f448b88bfeb8ff6f624a, type: 3}
-  - {fileID: 1098539491668855324, guid: abef54636bfb34f2ba9d7f3acb8fa203, type: 3}
+  - {fileID: -4072622106568590741, guid: 0adf4a87fc02b4ef8864542ad5010ac6, type: 3}
+  - {fileID: 3139050976798078319, guid: 3bf54ec6c1c60457e81979a4d22e4d39, type: 3}
+  - {fileID: -8634015321756031005, guid: da48fe425fa0b4a3a876ed784409d100, type: 3}
+  - {fileID: 1750237207481071335, guid: f5411cec0eb684112b68c438e65dd62b, type: 3}
+  - {fileID: 8393033800700627622, guid: 2bb1afb264f6c48238c69e5e1ffb5ca8, type: 3}
   treasureImage: {fileID: 7622926965817398863}
   treasureVFX: {fileID: 8701785727675047832, guid: 174f41a71a75a40e59351b934d82a0ea, type: 3}
 --- !u!61 &6059760944294208356
@@ -271,7 +272,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: 527751414367769119, guid: cea1ab057c38e4dd9b5c1ac6f50c818f, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -346,7 +347,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: -5007463270203411205, guid: 2359a3e47d05a47e2abfc52a3df79bd2, type: 3}
   m_Type: 3
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 1
   m_FillAmount: 0
@@ -447,7 +448,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 20
   m_TargetDisplay: 0
 --- !u!114 &8828220123509445404
 MonoBehaviour:

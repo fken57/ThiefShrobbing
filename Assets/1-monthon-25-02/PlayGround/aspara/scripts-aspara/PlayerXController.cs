@@ -2,6 +2,7 @@ using UnityEditor.Rendering.LookDev;
 using UnityEditor.Tilemaps;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 using System;
 
 public class PlayerXController : MonoBehaviour
@@ -11,7 +12,7 @@ public class PlayerXController : MonoBehaviour
     private TreasureBase lastTreasure = null;//前フレームで触れていた宝
     public InputAction XAction;
     public float StealTime { get; private set; }
-    private GameObject HideSpace = null;//隠れ場所の検知用
+    public GameObject HideSpace { get; private set; }//隠れ場所の検知用
     public GameObject HidingSpace { get; private set; }//隠れている場所。スプライト変更したい時はこっち使ってね
     private bool isHiding = false;
     private Vector2 HidePosition;
@@ -26,20 +27,29 @@ public class PlayerXController : MonoBehaviour
     [SerializeField] GameObject stealVFX;
     [SerializeField] GameObject hideVFX;
     public float RequiredTime{ get; private set; }//外部からの取得用
+    public GameObject CurrentContent{ get; private set; }
+    [SerializeField] GameObject treasureContent;
+    public float hideCoolTime;
+    public float CoolTime{ get; private set; }
     void Start()
     {
         XAction = InputSystem.actions["Interact"];
         rb2d = GetComponent<Rigidbody2D>();
+        HideSpace = null;
         HidingSpace = null;
         HidingTime = 0;
         StealTime = 0;
+        CoolTime = 0;
     }
     void Update()
     {
-        StealTreasure();
-        PlayerHide();
-        Exit();
-        IsXAvaliable();
+        if (!GameManager.Instance.isGameOver)
+        {
+            StealTreasure();
+            PlayerHide();
+            Exit();
+            IsXAvaliable();
+        }
     }
     void StealTreasure()
     {
@@ -81,6 +91,18 @@ public class PlayerXController : MonoBehaviour
                 //Effect
                 var stealEffect = Instantiate(stealVFX, transform.position, Quaternion.identity);
                 Destroy(stealEffect, 2);
+                //TreasureImageを残存させて見せる処理
+                var target = currentTreasure.gameObject.transform.Find("TreasureUI/TreasureCanvas/Bubble/Treasure");
+                if (target != null)
+                {
+                    CurrentContent = target.gameObject;
+                    Debug.Log("currentContentを取得");
+                }
+                else
+                {
+                    Debug.Log("currentContent取得失敗");
+                }
+                Instantiate(treasureContent, CurrentContent.transform.position, Quaternion.identity);
                 Destroy(currentTreasure.gameObject);
                 StealTime = 0;
                 currentTreasure = null;
@@ -112,7 +134,7 @@ public class PlayerXController : MonoBehaviour
     {
         HideSpace = GetHideSpace();
         //隠れる処理。隠れるボタンと盗むボタンは同じなのでstealActionになってます>>stealActionからXActionに名称変更
-        if (HideSpace != null && XAction.WasPressedThisFrame())
+        if (HideSpace != null && XAction.WasPressedThisFrame() && CoolTime == 0)
         {
             Debug.Log("隠れる処理を実行します");
             //Effect処理
@@ -128,7 +150,7 @@ public class PlayerXController : MonoBehaviour
             HidingSpace = HideSpace;
             HideSpace = null;
             //ここにHidingSpaceのスプライト変更処理（するなら）を記述
-            
+
             //かくれたときのSEをながす
             AudioManager.Instance.PlaySfx(PlayerHideSE);
             //WasPressedThisFrameの影響で同フレーム内に隠れ解除も動いてしまうので、一旦return
@@ -141,18 +163,20 @@ public class PlayerXController : MonoBehaviour
             //時間制限か隠れ中のX入力で隠れ解除、元の位置に戻す
             if (HidingTime >= HideableTime || XAction.WasPressedThisFrame())
             {
-                if (HidingTime > 0.01)//同フレーム内に動くのを防ぐ
-                {
-                    Debug.Log("出現処理を実行します");
-                    isHiding = false;
-                    HidingTime = 0;
-                    transform.position = HidePosition;
-                    //物理演算を有効化
-                    rb2d.simulated = true;
-                    //ここにもHidingSpaceのスプライト変更処理を記述？
-                    HidingSpace = null;
-                }
+                Debug.Log("出現処理を実行します");
+                CoolTime = hideCoolTime;
+                isHiding = false;
+                HidingTime = 0;
+                transform.position = HidePosition;
+                //物理演算を有効化
+                rb2d.simulated = true;
+                //ここにもHidingSpaceのスプライト変更処理を記述？                    
+                HidingSpace = null;
             }
+        }
+        if (CoolTime != 0)
+        {
+            CoolTime = Mathf.MoveTowards(CoolTime, 0, Time.deltaTime);
         }
     }
     //隠れるオブジェクトの取得
@@ -184,16 +208,23 @@ public class PlayerXController : MonoBehaviour
     //Exitオブジェクトの取得
     GameObject GetExitObject()
     {
-        var mask = 1 << LayerMask.NameToLayer("Exit");
-        foreach (var checker in XCheckers)
+        if (ScoreManager.Instance.sumScore > 0)
         {
-            var collider = Physics2D.OverlapPoint(checker.position, mask);
-            if (collider != null)
+            var mask = 1 << LayerMask.NameToLayer("Exit");
+            foreach (var checker in XCheckers)
             {
-                return collider.gameObject;
+                var collider = Physics2D.OverlapPoint(checker.position, mask);
+                if (collider != null)
+                {
+                    return collider.gameObject;
+                }
             }
+            return null;
         }
-        return null;
+        else
+        {
+            return null;
+        }
     }
     public bool IsXAvaliable()
     {
