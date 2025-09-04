@@ -9968,6 +9968,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2159149749717418277, guid: a2fcb1a7b574941f0aa1fd91de402a0c, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5714067164698953943, guid: a2fcb1a7b574941f0aa1fd91de402a0c, type: 3}
       propertyPath: m_Name
       value: PlayerHideablePlace
@@ -18420,6 +18424,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2159149749717418277, guid: a2fcb1a7b574941f0aa1fd91de402a0c, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5714067164698953943, guid: a2fcb1a7b574941f0aa1fd91de402a0c, type: 3}
       propertyPath: m_Name
       value: PlayerHideablePlace
@@ -22883,6 +22891,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2159149749717418277, guid: a2fcb1a7b574941f0aa1fd91de402a0c, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5714067164698953943, guid: a2fcb1a7b574941f0aa1fd91de402a0c, type: 3}
       propertyPath: m_Name
       value: PlayerHideablePlace
@@ -23806,6 +23818,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 999398615205139800, guid: a2fcb1a7b574941f0aa1fd91de402a0c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2159149749717418277, guid: a2fcb1a7b574941f0aa1fd91de402a0c, type: 3}
+      propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5714067164698953943, guid: a2fcb1a7b574941f0aa1fd91de402a0c, type: 3}
@@ -25224,6 +25240,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2159149749717418277, guid: a2fcb1a7b574941f0aa1fd91de402a0c, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5714067164698953943, guid: a2fcb1a7b574941f0aa1fd91de402a0c, type: 3}
       propertyPath: m_Name
       value: PlayerHideablePlace
@@ -26090,6 +26110,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 999398615205139800, guid: a2fcb1a7b574941f0aa1fd91de402a0c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2159149749717418277, guid: a2fcb1a7b574941f0aa1fd91de402a0c, type: 3}
+      propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5714067164698953943, guid: a2fcb1a7b574941f0aa1fd91de402a0c, type: 3}
