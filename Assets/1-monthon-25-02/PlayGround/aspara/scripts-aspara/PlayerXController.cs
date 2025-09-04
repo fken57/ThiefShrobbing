@@ -208,16 +208,23 @@ public class PlayerXController : MonoBehaviour
     //Exitオブジェクトの取得
     GameObject GetExitObject()
     {
-        var mask = 1 << LayerMask.NameToLayer("Exit");
-        foreach (var checker in XCheckers)
+        if (ScoreManager.Instance.sumScore > 0)
         {
-            var collider = Physics2D.OverlapPoint(checker.position, mask);
-            if (collider != null)
+            var mask = 1 << LayerMask.NameToLayer("Exit");
+            foreach (var checker in XCheckers)
             {
-                return collider.gameObject;
+                var collider = Physics2D.OverlapPoint(checker.position, mask);
+                if (collider != null)
+                {
+                    return collider.gameObject;
+                }
             }
+            return null;
         }
-        return null;
+        else
+        {
+            return null;
+        }
     }
     public bool IsXAvaliable()
     {
