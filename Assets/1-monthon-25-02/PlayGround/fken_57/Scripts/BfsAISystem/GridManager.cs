@@ -11,6 +11,7 @@ public class GridManager : MonoBehaviour
 
     // プレイヤー追跡とランダムウォークを切り替えるフラグ
     public bool isLookingPlayer = false;
+    [SerializeField] int randomRadius = 10;
 
     [SerializeField] float intervalTime = 6f;
     [SerializeField] BfsPathfinding bfs;
@@ -148,7 +149,6 @@ public class GridManager : MonoBehaviour
             if (path != null)
             {
                 Debug.Log("Random path found! Path length: " + path.Count);
-                List
                 mover?.SetPath(path);
             }
             else
@@ -169,7 +169,7 @@ public class GridManager : MonoBehaviour
             for (int y = 0; y < gridHeight; y++)
             {
                 // 壁ではない、かつ敵やプレイヤーの位置でもない場所を探す
-                if (gridMap[x, y] == 0 && !obstaclePositions.Contains(new Vector2Int(x, y)))
+                if (gridMap[x, y] == 0 && !obstaclePositions.Contains(new Vector2Int(x, y)) && Vector2Int.Distance(new Vector2Int(x, y), WorldToGrid(enemyTransform.position)) <= randomRadius)
                 {
                     Vector2Int enemyPos = WorldToGrid(enemyTransform.position);
                     Vector2Int playerPos = WorldToGrid(playerTransform.position);

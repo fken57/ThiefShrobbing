@@ -45,19 +45,11 @@ public class CameraSearch : MonoBehaviour
         // 角度が設定した範囲内かチェック
         if (Mathf.Abs(angle) <= radianMax)
         {
-            // 障害物レイヤーを設定
-            // "Obstacle"という名前のレイヤーのIDを取得
-            int obstacleLayer = LayerMask.GetMask("Obstacle");
 
             // レイキャストを飛ばし、障害物に当たったかどうかを判定
-            RaycastHit2D hit = Physics2D.Raycast(searchTransform.position, searchDirection, searchDistance, obstacleLayer);
-
             // プレイヤーレイヤーを設定
             int playerLayer = LayerMask.GetMask("Player");
 
-            // レイキャストが障害物に当たっていない場合
-            if (hit.collider == null)
-            {
                 // 次にプレイヤーレイヤーのみを対象にレイキャスト
                 RaycastHit2D playerHit = Physics2D.Raycast(searchTransform.position, searchDirection, searchDistance, playerLayer);
 
@@ -78,11 +70,6 @@ public class CameraSearch : MonoBehaviour
                 //Debug.Log("障害物に遮られています");
                 return false;
             }
-        }
-        else
-        {
-            return false;
-        }
     }
 }
 

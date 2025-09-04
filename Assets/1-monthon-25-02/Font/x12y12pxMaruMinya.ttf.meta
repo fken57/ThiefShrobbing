@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 4407175afbaea4d46b2ad056569924bd
+guid: 77649da3fb36ee1489fd38e92775d5c0
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - x12y12pxMaruMinyaM
+  - x12y12pxMaruMinya
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0
