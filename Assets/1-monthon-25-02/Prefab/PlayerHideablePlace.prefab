@@ -318,7 +318,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   hideSlider: {fileID: 8822626290401746861}
-  pxc: {fileID: 0}
   canvasGroup: {fileID: 6380423452790378035}
 --- !u!1 &3761212406480856477
 GameObject:
@@ -679,7 +678,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   m_Size: {x: 2, y: 1}
-  m_EdgeRadius: 0
+  m_EdgeRadius: 0.05
 --- !u!1 &8416540080411690244
 GameObject:
   m_ObjectHideFlags: 0
