@@ -9,15 +9,15 @@ public class PlayerXController : MonoBehaviour
     [SerializeField] Transform[] XCheckers;
     private TreasureBase currentTreasure = null;
     private TreasureBase lastTreasure = null;//前フレームで触れていた宝
-    InputAction XAction;
-    private float stealTime = 0;
+    public InputAction XAction;
+    public float StealTime { get; private set; }
     private GameObject HideSpace = null;//隠れ場所の検知用
-    private GameObject HidingSpace = null;//隠れている場所。スプライト変更したい時はこっち使ってね
+    public GameObject HidingSpace { get; private set; }//隠れている場所。スプライト変更したい時はこっち使ってね
     private bool isHiding = false;
     private Vector2 HidePosition;
-    private float hidingTime = 0;
+    public float HidingTime { get; private set; }
     Rigidbody2D rb2d;
-    [SerializeField] float hideableTime;
+    public float HideableTime;
     private GameObject ExitObject = null;//プレイヤーが触れているExitオブジェクト
     public event Action<TreasureBase> OnTreasureEntered;//宝に触れたイベント
     public event Action<TreasureBase> OnTreasureExited;//宝から離れたイベント
@@ -25,16 +25,21 @@ public class PlayerXController : MonoBehaviour
     [SerializeField] AudioClip PlayerStealSE;
     [SerializeField] GameObject stealVFX;
     [SerializeField] GameObject hideVFX;
+    public float RequiredTime{ get; private set; }//外部からの取得用
     void Start()
     {
         XAction = InputSystem.actions["Interact"];
         rb2d = GetComponent<Rigidbody2D>();
+        HidingSpace = null;
+        HidingTime = 0;
+        StealTime = 0;
     }
     void Update()
     {
         StealTreasure();
         PlayerHide();
         Exit();
+        IsXAvaliable();
     }
     void StealTreasure()
     {
@@ -62,10 +67,11 @@ public class PlayerXController : MonoBehaviour
         //長押しの処理
         if (currentTreasure != null && XAction.IsPressed())
         {
-            stealTime += Time.deltaTime;
-            Debug.Log(stealTime);
+            RequiredTime=currentTreasure.GetOpeningTime();//外部からの取得用
+            StealTime += Time.deltaTime;
+            Debug.Log(StealTime);
             //Treasureを盗む処理
-            if (stealTime >= currentTreasure.GetOpeningTime())
+            if (StealTime >= currentTreasure.GetOpeningTime())
             {
                 //後でスコア処理追加<<追加しました
                 //currentTreasureのvalueをtreasureScoreに格納
@@ -73,7 +79,7 @@ public class PlayerXController : MonoBehaviour
                 //ScoreManagerのAddScoreを呼び出し
                 ScoreManager.Instance.AddScore(treasureScore);
                 Destroy(currentTreasure.gameObject);
-                stealTime = 0;
+                StealTime = 0;
                 currentTreasure = null;
                 
                 //盗んだものを取得した時のSEをながす
@@ -82,7 +88,7 @@ public class PlayerXController : MonoBehaviour
         }
         else
         {
-            stealTime = 0;
+            StealTime = 0;
         }
     }
     //判定に触れたTreasureのTreasureBaseを取得
@@ -125,17 +131,21 @@ public class PlayerXController : MonoBehaviour
         if (isHiding)
         {
             //隠れ時間を加算
-            hidingTime += Time.deltaTime;
+            HidingTime += Time.deltaTime;
             //時間制限か隠れ中のX入力で隠れ解除、元の位置に戻す
-            if (hidingTime >= hideableTime || XAction.WasPressedThisFrame())
+            if (HidingTime >= HideableTime || XAction.WasPressedThisFrame())
             {
-                isHiding = false;
-                hidingTime = 0;
-                transform.position = HidePosition;
-                //物理演算を有効化
-                rb2d.simulated = true;
-                //ここにもHidingSpaceのスプライト変更処理を記述？
-                HidingSpace = null;
+                if (HidingTime > 0.01)//同フレーム内に動くのを防ぐ
+                {
+                    Debug.Log("出現処理を実行します");
+                    isHiding = false;
+                    HidingTime = 0;
+                    transform.position = HidePosition;
+                    //物理演算を有効化
+                    rb2d.simulated = true;
+                    //ここにもHidingSpaceのスプライト変更処理を記述？
+                    HidingSpace = null;
+                }
             }
         }
     }
@@ -148,7 +158,7 @@ public class PlayerXController : MonoBehaviour
             var collider = Physics2D.OverlapPoint(checker.position, mask);
             if (collider != null)
             {
-                return collider.gameObject;
+                return collider.transform.parent.gameObject;
             }
         }
         return null;
@@ -162,7 +172,7 @@ public class PlayerXController : MonoBehaviour
             //ScoreManagerのMultiplyScoreを使用してスコアを乗算する。倍率はScoreManagerで管理
             ScoreManager.Instance.MultiplyScore();
             //GameManagerからGameOverを起動。GameOverの挙動ってこれでOK?
-            GameManager.Instance.GameOver();
+            GameManager.Instance.PlayerWin();
         }
     }
     //Exitオブジェクトの取得
@@ -178,5 +188,16 @@ public class PlayerXController : MonoBehaviour
             }
         }
         return null;
+    }
+    public bool IsXAvaliable()
+    {
+        if (currentTreasure != null || HideSpace != null || ExitObject != null)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
     }
 }

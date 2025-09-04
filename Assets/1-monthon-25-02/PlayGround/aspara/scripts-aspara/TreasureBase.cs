@@ -15,7 +15,7 @@ public class TreasureBase : MonoBehaviour
     protected virtual void Start()
     {
         treasureUI.SetActive(false);
-        player = FindObjectOfType<PlayerXController>();
+        player = FindFirstObjectByType<PlayerXController>();
         player.OnTreasureEntered += HandleTreasureEntered;//イベントを購読。イベントが発火されたら以下のHandleを実行
         player.OnTreasureExited += HandleTreasureExited;
         Debug.Log("購読しています");

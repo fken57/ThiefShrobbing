@@ -10,6 +10,8 @@ public class GunEnemyBase : ChaseEnemyBase, IDamageble, IShootble
     [SerializeField] GameObject bullet;
     [SerializeField] Transform bulletOutTransform;
     [SerializeField] float shootTakeTime = 0.5f;
+    [SerializeField] Transform shootPointTransform;
+    [SerializeField] GameObject vfx_GunShot;
     private Transform playerTransform;
     private float _Timer = 0f;
     public bool isGunEnemyShooting { get; private set; } = false;
@@ -32,6 +34,9 @@ public class GunEnemyBase : ChaseEnemyBase, IDamageble, IShootble
                 {
                     Debug.Log($"[DEBUG] {gameObject.name}: bullet is set. bullet name: {bullet.name}, bulletOutTransform: {(bulletOutTransform != null ? bulletOutTransform.name : "null")}");
                     LaunchGunfire(bullet);
+                    var obj=Instantiate(vfx_GunShot, shootPointTransform.position, shootPointTransform.rotation);
+                    obj.SetActive(true);
+                    Destroy(obj, 1f);
                     StartCoroutine(ShootIntervalCoroutine());
                 }
                 else
@@ -72,7 +77,7 @@ public class GunEnemyBase : ChaseEnemyBase, IDamageble, IShootble
         // プレイヤーから発射地点への方向ベクトルを計算
         Vector3 bulletDirection = (playerTransform.position - bulletOutTransform.position).normalized;
 
-        GameObject shotObj = Instantiate(obj, bulletOutTransform.position, Quaternion.identity);
+        GameObject shotObj = Instantiate(obj, bulletOutTransform.position, bulletOutTransform.rotation);
         shotObj.SetActive(true);
         Destroy(shotObj, bulletDistraction);
 

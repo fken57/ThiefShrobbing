@@ -5,6 +5,7 @@ public class GameManager : MonoBehaviour
     public bool isGameOver = false;
     public static GameManager Instance { get; private set; }
     public bool isPaused = false;
+    public bool isPlayerWin = false; // プレイヤーが勝利したかどうかのフラグ
     private void Awake()
     {
         if (Instance == null)
@@ -33,6 +34,15 @@ public class GameManager : MonoBehaviour
     {
         Time.timeScale = 0; // ゲームを停止
         isGameOver = true;
+        MenuManager.Instance.OnPauseStateChanged();
+        GameUIManager.Instance.GameOverUIHandler();
+    }
+
+    public void PlayerWin()
+    {
+        isPlayerWin = true;
+        isGameOver = true;
+        Time.timeScale = 0; // ゲームを停止
         MenuManager.Instance.OnPauseStateChanged();
         GameUIManager.Instance.GameOverUIHandler();
     }
