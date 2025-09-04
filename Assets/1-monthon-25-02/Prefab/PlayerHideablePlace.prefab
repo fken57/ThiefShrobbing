@@ -837,7 +837,7 @@ GameObject:
   m_Component:
   - component: {fileID: 999398615205139800}
   - component: {fileID: 8412448766264850340}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: PlayerHideablePlace
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -8,6 +8,8 @@ public class EnemyMover : MonoBehaviour
     public float moveSpeed = 5f;
     public float tileSize;
     protected GridManager gridManager;
+
+    [SerializeField] protected float EnemyDistanceThreshold = 0.01f; // 地点に近づく距離の閾値
     [SerializeField] protected Rigidbody2D rb2D;
 
     protected void Start()
@@ -64,7 +66,7 @@ public class EnemyMover : MonoBehaviour
             );
             
             // 目的地に到達するまで移動
-            while (Vector3.Distance(transform.position, targetWorldPos) > 0.01f)
+            while (Vector3.Distance(transform.position, targetWorldPos) > EnemyDistanceThreshold)
             {
                 // 目的地へ向かう方向ベクトルを計算し、正規化する
                 Vector3 direction = (targetWorldPos - transform.position).normalized;

@@ -339,7 +339,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c13bdde2f75f384185fda987f767661, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 1
+  moveSpeed: 2
   tileSize: 1
   rb2D: {fileID: 2442411522463096541}
 --- !u!61 &4174359518918419767

@@ -7,6 +7,7 @@ public class TrapEnemyBase : MonoBehaviour, IDamageble
     [SerializeField] float trapGeneTime = 10;
     [SerializeField] GameObject trap;
     [SerializeField] Transform trapEnemyTransform;
+    [SerializeField] AudioClip trapSetSound;
     public int trapDamage = 20;
     public int trapSettingAmount = 0;
     private float _trapSetInterval = 0;
@@ -29,6 +30,7 @@ public class TrapEnemyBase : MonoBehaviour, IDamageble
             trapLocation = trapEnemyTransform.position;
             GameObject obj = Instantiate(trap, trapLocation, Quaternion.identity);
             obj.SetActive(true);
+            AudioSource.PlayClipAtPoint(trapSetSound, trapEnemyTransform.position);
             StartCoroutine(TrapSettingCoroutine());
             trapSettingAmount += 1;
             _trapSetInterval = 0;

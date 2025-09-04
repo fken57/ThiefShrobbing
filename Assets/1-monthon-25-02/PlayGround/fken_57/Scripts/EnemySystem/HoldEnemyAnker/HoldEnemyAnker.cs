@@ -5,6 +5,8 @@ public class HoldEnemyAnker : MonoBehaviour
     [SerializeField] private GameObject holdEnemy;
     [SerializeField] Transform CameraTransform;
     [SerializeField] GameObject vfx_CameraDetect;
+    [SerializeField] AudioClip cameraDetectSound;
+    [SerializeField] AudioClip OpeningDoorSound;
     public bool isDetectedByCamera = false;
     [SerializeField] float detectionInterval = 10f; // カメラの検出間隔
     private float detectionTimer = 10f;
@@ -29,6 +31,8 @@ public class HoldEnemyAnker : MonoBehaviour
                 {
                     var enemy=Instantiate(holdEnemy, transform.position, Quaternion.identity);
                     enemy.SetActive(true);
+                    AudioSource.PlayClipAtPoint(cameraDetectSound, CameraTransform.position);
+                    AudioSource.PlayClipAtPoint(OpeningDoorSound, CameraTransform.position);
                     // VFXの生成
                     var obj = Instantiate(vfx_CameraDetect, CameraTransform.position, CameraTransform.rotation);
                     obj.SetActive(true);

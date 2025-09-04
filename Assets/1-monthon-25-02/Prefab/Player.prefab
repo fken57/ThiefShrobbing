@@ -154,8 +154,8 @@ MonoBehaviour:
     m_SingletonActionBindings: []
     m_Flags: 0
   HideableTime: 5
-  PlayerHideSE: {fileID: 0}
-  PlayerStealSE: {fileID: 0}
+  PlayerHideSE: {fileID: 8300000, guid: 2d114c5617a4c034a93392ba49e68ee2, type: 3}
+  PlayerStealSE: {fileID: 8300000, guid: e3f7d5646a36f344d8a5d7fa4d7ad884, type: 3}
   stealVFX: {fileID: 2790104463542372937, guid: 4f303c19387034f4dba323365724f97c, type: 3}
   hideVFX: {fileID: 6533957663979417943, guid: a6263fc4849eb4aeaa62f7dd9d36d373, type: 3}
   treasureContent: {fileID: 1305957118450782923, guid: 0faad414d4f284d5a9f36750428a0229, type: 3}
@@ -813,6 +813,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHP: 100
   currentHP: 0
+  gameOverSound: {fileID: 8300000, guid: 2eb019fd948a8aa4194411f0dc1521f5, type: 3}
+  playerDamageSound: {fileID: 8300000, guid: ee82e369e3298bd4a940ac66c626c857, type: 3}
 --- !u!1 &6781902505632094570
 GameObject:
   m_ObjectHideFlags: 0

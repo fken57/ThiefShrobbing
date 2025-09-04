@@ -162,7 +162,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c13bdde2f75f384185fda987f767661, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 1
+  moveSpeed: 2
   tileSize: 1
   rb2D: {fileID: 1066907116828805751}
 --- !u!1 &7070236525671708122
@@ -570,4 +570,3 @@ MonoBehaviour:
   trapEnemyTransform: {fileID: 8886906012080829128}
   trapDamage: 20
   trapSettingAmount: 0
-  SettingTrapSE: {fileID: 8300000, guid: f09bd623fd14bca46a5d67c4a24234fe, type: 3}

@@ -12,6 +12,7 @@ public class GunEnemyBase : ChaseEnemyBase, IDamageble, IShootble
     [SerializeField] float shootTakeTime = 0.5f;
     [SerializeField] Transform shootPointTransform;
     [SerializeField] GameObject vfx_GunShot;
+    [SerializeField] AudioClip gunShotSound;
     private Transform playerTransform;
     private float _Timer = 0f;
     public bool isGunEnemyShooting { get; private set; } = false;
@@ -34,6 +35,7 @@ public class GunEnemyBase : ChaseEnemyBase, IDamageble, IShootble
                 {
                     Debug.Log($"[DEBUG] {gameObject.name}: bullet is set. bullet name: {bullet.name}, bulletOutTransform: {(bulletOutTransform != null ? bulletOutTransform.name : "null")}");
                     LaunchGunfire(bullet);
+                    AudioSource.PlayClipAtPoint(gunShotSound, shootPointTransform.position);
                     var obj=Instantiate(vfx_GunShot, shootPointTransform.position, shootPointTransform.rotation);
                     obj.SetActive(true);
                     Destroy(obj, 1f);

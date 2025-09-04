@@ -574,8 +574,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   searchTransform: {fileID: 5802562228525581182}
-  radianMax: 30
-  searchDistance: 10
+  radianMax: 50
+  searchDistance: 5
 --- !u!1 &7381171003477968396
 GameObject:
   m_ObjectHideFlags: 0
@@ -669,6 +669,7 @@ MonoBehaviour:
   parentTransform: {fileID: 932203499404853864}
   enemyAnimator: {fileID: 8710559868311214723}
   spriteRenderer: {fileID: 2499280012552769386}
+  MovingThreshold: 0.15
 --- !u!1001 &4660614102615416241
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -722,8 +723,16 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4657195160655733435, guid: edc43427fdeb2614383de7c1ce610c9f, type: 3}
+      propertyPath: angle
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 4657195160655733435, guid: edc43427fdeb2614383de7c1ce610c9f, type: 3}
       propertyPath: radius
-      value: 10
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4657195160655733435, guid: edc43427fdeb2614383de7c1ce610c9f, type: 3}
+      propertyPath: rayCount
+      value: 30
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
