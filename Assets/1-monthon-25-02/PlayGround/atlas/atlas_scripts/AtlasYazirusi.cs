@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 public class AtlasYazirusi : MonoBehaviour
 {
     [SerializeField] TextMeshProUGUI yazirusiText;
+    [SerializeField] AudioClip selectSound;
     InputAction walkAction;
     [SerializeField] int difficulty;
     //difficultyはここで設定するのではなくて他のスクリプトにある数値を
@@ -38,6 +39,7 @@ public class AtlasYazirusi : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Return))
         {
             SceneManager.LoadScene("Game");
+            AudioSource.PlayClipAtPoint(selectSound, Camera.main.transform.position);
         }
     }
 }

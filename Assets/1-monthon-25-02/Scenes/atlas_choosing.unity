@@ -269,6 +269,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   yazirusiText: {fileID: 604174869}
+  selectSound: {fileID: 8300000, guid: f4dea0e6b34555d4693c0092c16ccdf5, type: 3}
   difficulty: 1
 --- !u!1 &610255218
 GameObject:

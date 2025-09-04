@@ -52,7 +52,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8726016572542721552, guid: b00bd8c3a969d5f42bf7bf71894aa68a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 29
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8726016572542721552, guid: b00bd8c3a969d5f42bf7bf71894aa68a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -95,9 +95,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 3647196693696058919}
     - target: {fileID: 9049324603122172570, guid: b00bd8c3a969d5f42bf7bf71894aa68a, type: 3}
+      propertyPath: OpeningDoorSound
+      value: 
+      objectReference: {fileID: 8300000, guid: d2886eee06bd6584cbfc4ac56b2fe710, type: 3}
+    - target: {fileID: 9049324603122172570, guid: b00bd8c3a969d5f42bf7bf71894aa68a, type: 3}
       propertyPath: vfx_CameraDetect
       value: 
       objectReference: {fileID: 4771312706144031163}
+    - target: {fileID: 9049324603122172570, guid: b00bd8c3a969d5f42bf7bf71894aa68a, type: 3}
+      propertyPath: cameraDetectSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 505caf899a27775449d49489f83f755a, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
