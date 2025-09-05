@@ -10,11 +10,14 @@ public class AtlasYazirusi : MonoBehaviour
     [SerializeField] int difficulty;
     //difficultyはここで設定するのではなくて他のスクリプトにある数値を
     //持ってくることになるかも？
+    private AtlasSettingUI atlasSettingUI;
+    [SerializeField] GameObject atlasSettingUIObject;
 
     void Awake()
     {
         yazirusiText.transform.position = new Vector3(880, 1220 - difficulty * 300, 0);
         walkAction = InputSystem.actions["Move"];
+        atlasSettingUI = atlasSettingUIObject.GetComponent<AtlasSettingUI>();
     }
     
     void Update()
@@ -37,7 +40,10 @@ public class AtlasYazirusi : MonoBehaviour
         //エンターキーで決定
         if (Input.GetKeyDown(KeyCode.Return))
         {
-            SceneManager.LoadScene("Game");
+            if (atlasSettingUI.escapeCount == false)
+            {
+                SceneManager.LoadScene("Game");
+            }
         }
     }
 }

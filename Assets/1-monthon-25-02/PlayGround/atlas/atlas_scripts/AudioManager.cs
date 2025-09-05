@@ -2,7 +2,8 @@ using UnityEngine;
 
 public class AudioManager : MonoBehaviour
 {
-    public static AudioManager Instance{get; private set;}
+    public static AudioManager Instance { get; private set; }
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     static void Init()
     {
@@ -10,8 +11,25 @@ public class AudioManager : MonoBehaviour
         DontDestroyOnLoad(obj);
         Instance = obj.AddComponent<AudioManager>();
     }
+
     AudioSource bgmAudioSource;
+
     AudioSource sfxAudioSource;
+
+    //BGMの音量
+    public float BgmVolume
+    {
+        get { return bgmAudioSource.volume; }
+        set { bgmAudioSource.volume = value; }
+    }
+
+    // 効果音の音量
+    public float SfxVolume
+    {
+        get { return sfxAudioSource.volume; }
+        set { sfxAudioSource.volume = value; }
+    }
+
     void Awake()
     {
         bgmAudioSource = gameObject.AddComponent<AudioSource>();
@@ -20,6 +38,7 @@ public class AudioManager : MonoBehaviour
         // BGM はループするようにする
         bgmAudioSource.loop = true;
     }
+
     // BGMをループ再生する
     public void PlayBgm(AudioClip clip)
     {
