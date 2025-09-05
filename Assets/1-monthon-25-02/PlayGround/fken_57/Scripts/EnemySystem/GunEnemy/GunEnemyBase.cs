@@ -18,10 +18,8 @@ public class GunEnemyBase : ChaseEnemyBase, IDamageble, IShootble
     public bool isGunEnemyShooting { get; private set; } = false;
     void Start()
     {
-
     }
 
-    // Update is called once per frame
     void Update()
     {
         base.Update();
@@ -44,10 +42,10 @@ public class GunEnemyBase : ChaseEnemyBase, IDamageble, IShootble
                 else
                 {
                     Debug.LogError($"[DEBUG] {gameObject.name}: bullet is NULL! Inspector設定を確認してください。\n" +
-                                $"[DEBUG] bulletOutTransform: {(bulletOutTransform != null ? bulletOutTransform.name : "null")}\n" +
-                                $"[DEBUG] gridManager: {(gridManager != null ? gridManager.name : "null")}\n" +
-                                $"[DEBUG] Scene: {UnityEngine.SceneManagement.SceneManager.GetActiveScene().name}\n" +
-                                $"[DEBUG] InstanceID: {gameObject.GetInstanceID()}");
+                                   $"[DEBUG] bulletOutTransform: {(bulletOutTransform != null ? bulletOutTransform.name : "null")}\n" +
+                                   $"[DEBUG] gridManager: {(gridManager != null ? gridManager.name : "null")}\n" +
+                                   $"[DEBUG] Scene: {UnityEngine.SceneManagement.SceneManager.GetActiveScene().name}\n" +
+                                   $"[DEBUG] InstanceID: {gameObject.GetInstanceID()}");
                 }
             }
             else
@@ -79,12 +77,16 @@ public class GunEnemyBase : ChaseEnemyBase, IDamageble, IShootble
         // プレイヤーから発射地点への方向ベクトルを計算
         Vector3 bulletDirection = (playerTransform.position - bulletOutTransform.position).normalized;
 
-        GameObject shotObj = Instantiate(obj, bulletOutTransform.position, bulletOutTransform.rotation);
+        // 銃弾の向きを発射方向と一致させるための回転を計算
+        // 2Dの場合、Vector3.up を基準に角度を計算し、Quaternion.EulerでZ軸を回転させる
+        float angle = Mathf.Atan2(bulletDirection.y, bulletDirection.x) * Mathf.Rad2Deg;
+        Quaternion rotation = Quaternion.Euler(new Vector3(0, 0, angle));
+
+        GameObject shotObj = Instantiate(obj, bulletOutTransform.position, rotation);
         shotObj.SetActive(true);
         Destroy(shotObj, bulletDistraction);
 
         // プレイヤーの方向に向けて銃弾を飛ばす
-        // Rigidbodyの速度はVector3で指定するため、Vector2からVector3にキャストするか、最初からVector3で計算する
         shotObj.GetComponent<Rigidbody2D>().linearVelocity = bulletDirection * ballSpeed;
     }
 

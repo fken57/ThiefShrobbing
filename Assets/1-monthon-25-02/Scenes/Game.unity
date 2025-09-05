@@ -3208,6 +3208,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: EnemyRandomSpawnSystem
       objectReference: {fileID: 0}
+    - target: {fileID: 3657833164912521732, guid: 3d7ebd24e68ed1643b93a16411e10ec8, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4754704513469209082, guid: 3d7ebd24e68ed1643b93a16411e10ec8, type: 3}
       propertyPath: m_LocalPosition.x
       value: 46.74291
