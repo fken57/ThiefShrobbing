@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8624275496637308614}
   - component: {fileID: 378178725910678230}
   - component: {fileID: 2307639732249723636}
-  - component: {fileID: 6298331758864714204}
+  - component: {fileID: 8866476518699732250}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -140,7 +140,7 @@ MonoBehaviour:
     m_MipBias: 0
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
---- !u!114 &6298331758864714204
+--- !u!114 &8866476518699732250
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -149,20 +149,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 5491230335396812515}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7a75f21b60a7eae49ae9bb5338d13a9d, type: 3}
+  m_Script: {fileID: 11500000, guid: 2ae1cf17646d04f14a117ab892e9eb2c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  switchX: 28
-  switchY: 15
-  defaultPosition: {x: 10, y: 7.5, z: -10}
-  defaultRotation: {x: 0, y: 0, z: 0, w: 0}
-  specialPosition1: {x: 46, y: 23, z: -10}
-  specialPosition2: {x: 46, y: 7.5, z: -10}
-  specialPosition3: {x: 10, y: 23, z: -10}
-  specialRotation1: {x: 0, y: 0, z: 0, w: 0}
-  specialRotation2: {x: 0, y: 0, z: 0, w: 0}
-  specialRotation3: {x: 0, y: 0, z: 0, w: 0}
-  player: {fileID: 0}
+  minBorder: {x: 10, y: 6}
+  maxBorder: {x: 46, y: 23}
 --- !u!1 &8983477836318734150
 GameObject:
   m_ObjectHideFlags: 0
