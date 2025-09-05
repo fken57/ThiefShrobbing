@@ -47,6 +47,7 @@ MonoBehaviour:
   parentTransform: {fileID: 3139561903481111103}
   enemyAnimator: {fileID: 6350569144130762909}
   spriteRenderer: {fileID: 5149130198926685527}
+  MovingThreshold: 0.15
 --- !u!1 &6176948363834958421
 GameObject:
   m_ObjectHideFlags: 0
@@ -179,6 +180,10 @@ PrefabInstance:
       propertyPath: trap
       value: 
       objectReference: {fileID: 5922625748609722565}
+    - target: {fileID: 5712840683181059206, guid: a21be5343f2d6b34d939a75e598a30c8, type: 3}
+      propertyPath: trapSetSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 89a21cd0b97d9ce49a5020d5701d3817, type: 3}
     - target: {fileID: 8886906012080829128, guid: a21be5343f2d6b34d939a75e598a30c8, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.35574675
@@ -310,5 +315,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   moveSpeed: 1
   tileSize: 1
+  EnemyDistanceThreshold: 0.01
   rb2D: {fileID: 6776577523747781248}
   trapEnemyBase: {fileID: 2273545205160549489}
