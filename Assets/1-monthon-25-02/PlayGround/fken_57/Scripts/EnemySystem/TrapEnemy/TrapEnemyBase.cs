@@ -41,8 +41,9 @@ public class TrapEnemyBase : MonoBehaviour, IDamageble
     {
         Debug.Log("敵に" + trapDamage + "ダメージ");
         HPManager.Instance.currentHP -= trapDamage;
+        StartCoroutine(PlayerDebuffManager.Instance.MovingDebuff());
     }
-    
+
     IEnumerator TrapSettingCoroutine()
     {
         isTrapEnemyTrapping = true;

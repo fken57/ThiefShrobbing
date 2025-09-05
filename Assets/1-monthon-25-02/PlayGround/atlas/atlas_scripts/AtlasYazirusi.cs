@@ -8,7 +8,7 @@ public class AtlasYazirusi : MonoBehaviour
     [SerializeField] TextMeshProUGUI yazirusiText;
     [SerializeField] AudioClip selectSound;
     InputAction walkAction;
-    [SerializeField] int difficulty;
+    public int difficulty { get; private set; } = 1;
     //difficultyはここで設定するのではなくて他のスクリプトにある数値を
     //持ってくることになるかも？
 
@@ -38,6 +38,7 @@ public class AtlasYazirusi : MonoBehaviour
         //エンターキーで決定
         if (Input.GetKeyDown(KeyCode.Return))
         {
+            TitleDifficulty.Instance.SetTitleDifficulty(difficulty);
             SceneManager.LoadScene("Game");
             AudioSource.PlayClipAtPoint(selectSound, Camera.main.transform.position);
         }

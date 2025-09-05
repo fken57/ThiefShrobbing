@@ -3,7 +3,7 @@ using UnityEngine;
 public class DifficultyManager : MonoBehaviour
 {
     [SerializeField] int initialDifficulty = 1;
-    public int currentDifficulty { get; private set;}
+    public int currentDifficulty { get; private set; }
     [SerializeField] int maxDifficulty = 10;
     [SerializeField] ScoreManager scoreManager;
     private float currentTime = 0f;
@@ -12,7 +12,7 @@ public class DifficultyManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+
     }
 
     // Update is called once per frame
@@ -28,7 +28,7 @@ public class DifficultyManager : MonoBehaviour
                 Debug.Log("難易度が" + currentDifficulty + "になりました。");
             }
         }
-        if(scoreManager.sumScore >= currentDifficulty * ScoreInterval)
+        if (scoreManager.sumScore >= currentDifficulty * ScoreInterval)
         {
             currentDifficulty++;
             Debug.Log("難易度が" + currentDifficulty + "になりました。");
