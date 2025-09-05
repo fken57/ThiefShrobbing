@@ -46,11 +46,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   holdEnemy: {fileID: 0}
   CameraTransform: {fileID: 0}
-  vfx_CameraDetect: {fileID: 0}
+  vfx_CameraDetect: {fileID: 8042082776895680184}
+  cameraDetectSound: {fileID: 8300000, guid: 505caf899a27775449d49489f83f755a, type: 3}
+  OpeningDoorSound: {fileID: 8300000, guid: d2886eee06bd6584cbfc4ac56b2fe710, type: 3}
   isDetectedByCamera: 0
   detectionInterval: 10
-  CameraSirenSE: {fileID: 8300000, guid: 2ad67b249d1a59f459f0fa95332cb1e7, type: 3}
-  DoorOpenSE: {fileID: 8300000, guid: 6e07cb139c67e734c8f53ed774606e43, type: 3}
 --- !u!1 &1982389222939686334
 GameObject:
   m_ObjectHideFlags: 0
@@ -144,5 +144,10 @@ PrefabInstance:
 --- !u!4 &4352669229989855656 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 672136295284778084, guid: a3aca646bed8fbe468760813e6926103, type: 3}
+  m_PrefabInstance: {fileID: 3833726549807932876}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &8042082776895680184 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6534466123305208692, guid: a3aca646bed8fbe468760813e6926103, type: 3}
   m_PrefabInstance: {fileID: 3833726549807932876}
   m_PrefabAsset: {fileID: 0}

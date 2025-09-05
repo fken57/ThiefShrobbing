@@ -46,10 +46,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4754704513469209082}
     m_Modifications:
-    - target: {fileID: 2273545205160549489, guid: e99eaaae8057bb84bb239f7201afcff7, type: 3}
-      propertyPath: trapSetSound
-      value: 
-      objectReference: {fileID: 8300000, guid: 89a21cd0b97d9ce49a5020d5701d3817, type: 3}
     - target: {fileID: 4527278145257893684, guid: e99eaaae8057bb84bb239f7201afcff7, type: 3}
       propertyPath: m_LocalPosition.x
       value: -40.38716
@@ -93,10 +89,6 @@ PrefabInstance:
     - target: {fileID: 6176948363834958421, guid: e99eaaae8057bb84bb239f7201afcff7, type: 3}
       propertyPath: m_Name
       value: TrapSystem
-      objectReference: {fileID: 0}
-    - target: {fileID: 6176948363834958421, guid: e99eaaae8057bb84bb239f7201afcff7, type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -191,10 +183,6 @@ PrefabInstance:
       propertyPath: scoreManager
       value: 
       objectReference: {fileID: 5921707856147911411}
-    - target: {fileID: 3473146472826229858, guid: caee309308b191846b09c78ac4c27b46, type: 3}
-      propertyPath: difficultyIncreaseInterval
-      value: 3
-      objectReference: {fileID: 0}
     - target: {fileID: 7690397199073941582, guid: caee309308b191846b09c78ac4c27b46, type: 3}
       propertyPath: m_LocalPosition.x
       value: -20.850931
@@ -308,10 +296,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: GunSystem
       objectReference: {fileID: 0}
-    - target: {fileID: 8858719321610143909, guid: 464c3eb6a4a16f54fa0fc7d8fc8d4425, type: 3}
-      propertyPath: gunShotSound
-      value: 
-      objectReference: {fileID: 8300000, guid: ce7fd22b1bf6a1146af13cd60f770e06, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -412,10 +396,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: BombSystem
       objectReference: {fileID: 0}
-    - target: {fileID: 4695347911527709870, guid: 5653101f18f08df4aba7dbfdbf677570, type: 3}
-      propertyPath: gunShotSound
-      value: 
-      objectReference: {fileID: 8300000, guid: ce7fd22b1bf6a1146af13cd60f770e06, type: 3}
     - target: {fileID: 5385229055876682864, guid: 5653101f18f08df4aba7dbfdbf677570, type: 3}
       propertyPath: m_LocalPosition.x
       value: -42.283546

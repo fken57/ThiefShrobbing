@@ -48,4 +48,4 @@ MonoBehaviour:
   maxDifficulty: 10
   scoreManager: {fileID: 0}
   ScoreInterval: 3000
-  difficultyIncreaseInterval: 30
+  difficultyIncreaseInterval: 3

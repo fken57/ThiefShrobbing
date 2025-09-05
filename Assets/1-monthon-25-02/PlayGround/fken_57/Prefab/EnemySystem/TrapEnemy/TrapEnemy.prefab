@@ -41,6 +41,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7130926458228166828}
   - component: {fileID: 1706923247402599840}
+  - component: {fileID: 3105272970379909965}
   m_Layer: 0
   m_Name: Sprites
   m_TagString: Untagged
@@ -118,6 +119,28 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!95 &3105272970379909965
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1865062584310808752}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 961b4698051e0004a960c9f80622c22c, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &3893921637689818400
 GameObject:
   m_ObjectHideFlags: 0
@@ -127,7 +150,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8122938235290822495}
-  - component: {fileID: 6334988722305518861}
+  - component: {fileID: 5755278251160216945}
   m_Layer: 0
   m_Name: EnemyMover
   m_TagString: Untagged
@@ -150,7 +173,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8886906012080829128}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6334988722305518861
+--- !u!114 &5755278251160216945
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -159,12 +182,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 3893921637689818400}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8c13bdde2f75f384185fda987f767661, type: 3}
+  m_Script: {fileID: 11500000, guid: 6a0aaec4230b3a6429c95a099e10408b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 2
+  moveSpeed: 1
   tileSize: 1
+  EnemyDistanceThreshold: 0.01
   rb2D: {fileID: 1066907116828805751}
+  trapEnemyBase: {fileID: 5712840683181059206}
 --- !u!1 &7070236525671708122
 GameObject:
   m_ObjectHideFlags: 0
@@ -256,12 +281,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   tileSize: 1
-  gridWidth: 10
-  gridHeight: 10
+  gridWidth: 56
+  gridHeight: 31
   isLookingPlayer: 0
+  randomRadius: 10
   intervalTime: 2
   bfs: {fileID: 2810978171946414430}
-  mover: {fileID: 6334988722305518861}
+  mover: {fileID: 5755278251160216945}
 --- !u!1 &7714116982320114746
 GameObject:
   m_ObjectHideFlags: 0
@@ -439,6 +465,54 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!1 &8482285228662213425
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5209257802717851658}
+  - component: {fileID: 7394243011542237942}
+  m_Layer: 0
+  m_Name: TrapAnimator
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5209257802717851658
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8482285228662213425}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8886906012080829128}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7394243011542237942
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8482285228662213425}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3070db69f1547146a7ca5ad763e4f2b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  parentTransform: {fileID: 8886906012080829128}
+  enemyAnimator: {fileID: 3105272970379909965}
+  spriteRenderer: {fileID: 1706923247402599840}
+  MovingThreshold: 0.02
 --- !u!1 &8981256713035744231
 GameObject:
   m_ObjectHideFlags: 0
@@ -477,6 +551,7 @@ Transform:
   - {fileID: 1219755726717191900}
   - {fileID: 8122938235290822495}
   - {fileID: 3148574165018187322}
+  - {fileID: 5209257802717851658}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &4314377821848092740
@@ -568,5 +643,6 @@ MonoBehaviour:
   trapGeneTime: 10
   trap: {fileID: 0}
   trapEnemyTransform: {fileID: 8886906012080829128}
+  trapSetSound: {fileID: 8300000, guid: 89a21cd0b97d9ce49a5020d5701d3817, type: 3}
   trapDamage: 20
   trapSettingAmount: 0
