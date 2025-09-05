@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1459783176609040737}
   - component: {fileID: 7228955287995181447}
   - component: {fileID: 2588732931847423871}
+  - component: {fileID: 4579339868774364106}
   m_Layer: 11
   m_Name: NormalRack
   m_TagString: Obstacle
@@ -134,3 +135,16 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.9, y: 0.9}
   m_EdgeRadius: 0.05
+--- !u!114 &4579339868774364106
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3367031380827139898}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 024b5a18d41cd4455881af0657c466e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  type: 1
