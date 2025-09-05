@@ -1,9 +1,12 @@
+#if UNITY_EDITOR
 using UnityEditor.Rendering.LookDev;
 using UnityEditor.Tilemaps;
+#endif
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using System;
+using System.Collections;
 
 public class PlayerXController : MonoBehaviour
 {
@@ -26,11 +29,11 @@ public class PlayerXController : MonoBehaviour
     [SerializeField] AudioClip PlayerStealSE;
     [SerializeField] GameObject stealVFX;
     [SerializeField] GameObject hideVFX;
-    public float RequiredTime{ get; private set; }//外部からの取得用
-    public GameObject CurrentContent{ get; private set; }
+    public float RequiredTime { get; private set; }//外部からの取得用
+    public GameObject CurrentContent { get; private set; }
     [SerializeField] GameObject treasureContent;
     public float hideCoolTime;
-    public float CoolTime{ get; private set; }
+    public float CoolTime { get; private set; }
     void Start()
     {
         XAction = InputSystem.actions["Interact"];
@@ -77,7 +80,7 @@ public class PlayerXController : MonoBehaviour
         //長押しの処理
         if (currentTreasure != null && XAction.IsPressed())
         {
-            RequiredTime=currentTreasure.GetOpeningTime();//外部からの取得用
+            RequiredTime = currentTreasure.GetOpeningTime();//外部からの取得用
             StealTime += Time.deltaTime;
             Debug.Log(StealTime);
             //Treasureを盗む処理
@@ -106,7 +109,7 @@ public class PlayerXController : MonoBehaviour
                 Destroy(currentTreasure.gameObject);
                 StealTime = 0;
                 currentTreasure = null;
-                
+
                 //盗んだものを取得した時のSEをながす
                 AudioManager.Instance.PlaySfx(PlayerStealSE);
             }
