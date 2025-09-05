@@ -2,58 +2,67 @@ using UnityEngine;
 
 public class EnemyAnimator : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    [SerializeField] Transform parentTransform; // 親オブジェクトのTransform
+    [SerializeField] Transform parentTransform;
     private Vector3 previousPosition;
     [SerializeField] protected Animator enemyAnimator;
     [SerializeField] SpriteRenderer spriteRenderer;
-    [SerializeField] float MovingThreshold = 0.15f; // 移動とみなすための閾値
+    [SerializeField] float MovingThreshold = 0.02f;
+
     protected void Start()
     {
-        // 親のTransformをStartで取得
         if (parentTransform == null)
         {
             parentTransform = transform.parent;
+            // 親オブジェクトが存在しない場合、このGameObjectのTransformを使用する
+            if (parentTransform == null)
+            {
+                parentTransform = transform;
+            }
         }
         previousPosition = parentTransform.position;
-
     }
 
     protected void Update()
     {
-        // フレーム間の位置の変化から移動方向を計算
-        Vector3 enemyDirection = parentTransform.position - previousPosition;
-        enemyDirection*=10;
-        //Debug.Log(("enemyDirection:"+enemyDirection));
+        Vector3 enemyDirection = (parentTransform.position - previousPosition);
+        Debug.Log("enemyDirection:" + enemyDirection);
+
+        // 現在の位置を保存
         previousPosition = parentTransform.position;
-        if (enemyDirection.magnitude > MovingThreshold)
+
+        bool isWalking = enemyDirection.magnitude >= MovingThreshold;
+        enemyAnimator.SetBool("IsWalking", isWalking);
+
+        if (isWalking)
         {
-            enemyAnimator.SetBool("IsWalking", true);
-            if (enemyDirection.y > 0.1f && enemyDirection.y >= Mathf.Abs(enemyDirection.x))
+            // 垂直方向の移動が水平方向の移動より大きいかを判定
+            if (Mathf.Abs(enemyDirection.y) >= Mathf.Abs(enemyDirection.x))
             {
-                enemyAnimator.SetBool("IsUpMoving", true);
-                enemyAnimator.SetBool("IsDownMoving", false);
+                if (enemyDirection.y > 0)
+                {
+                    enemyAnimator.SetBool("IsUpMoving", true);
+                    enemyAnimator.SetBool("IsDownMoving", false);
+                }
+                else
+                {
+                    enemyAnimator.SetBool("IsUpMoving", false);
+                    enemyAnimator.SetBool("IsDownMoving", true);
+                }
                 enemyAnimator.SetBool("IsRightMoving", false);
                 enemyAnimator.SetBool("IsLeftMoving", false);
             }
-            else if (enemyDirection.y < -0.1f && Mathf.Abs(enemyDirection.y) >= Mathf.Abs(enemyDirection.x))
+            else // 水平方向の移動が垂直方向より大きい
             {
-                enemyAnimator.SetBool("IsUpMoving", false);
-                enemyAnimator.SetBool("IsDownMoving", true);
-                enemyAnimator.SetBool("IsRightMoving", false);
-                enemyAnimator.SetBool("IsLeftMoving", false);
-            }
-            else if (enemyDirection.x > 0)
-            {
-                enemyAnimator.SetBool("IsRightMoving", true);
-                enemyAnimator.SetBool("IsLeftMoving", false);
-                enemyAnimator.SetBool("IsUpMoving", false);
-                enemyAnimator.SetBool("IsDownMoving", false);
-            }
-            else if (enemyDirection.x < 0)
-            {
-                enemyAnimator.SetBool("IsLeftMoving", true);
-                enemyAnimator.SetBool("IsRightMoving", false);
+                if (enemyDirection.x > 0)
+                {
+                    enemyAnimator.SetBool("IsRightMoving", true);
+                    enemyAnimator.SetBool("IsLeftMoving", false);
+                }
+                else
+                {
+                    enemyAnimator.SetBool("IsRightMoving", false);
+                    enemyAnimator.SetBool("IsLeftMoving", true);
+                }
                 enemyAnimator.SetBool("IsUpMoving", false);
                 enemyAnimator.SetBool("IsDownMoving", false);
             }

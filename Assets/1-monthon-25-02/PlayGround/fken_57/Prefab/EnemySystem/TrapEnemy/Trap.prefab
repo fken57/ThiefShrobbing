@@ -127,7 +127,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &3034661123893593491
 Transform:
   m_ObjectHideFlags: 0
@@ -251,3 +251,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   trapAnimator: {fileID: 4211967730067757047}
   trapManager: {fileID: 4489486365235013545}
+  animationStateName: Explosion
