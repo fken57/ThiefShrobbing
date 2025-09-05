@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2228357971026385150}
   - component: {fileID: 7588164404798942641}
+  - component: {fileID: 5765785929314168039}
   m_Layer: 0
   m_Name: Sprites
   m_TagString: Untagged
@@ -87,6 +88,28 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!95 &5765785929314168039
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 921344721447365718}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: cf1ff5c460bc8f04aa264d9573bb149f, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &2054976548246363281
 GameObject:
   m_ObjectHideFlags: 0
@@ -132,12 +155,62 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   tileSize: 1
-  gridWidth: 10
-  gridHeight: 10
+  gridWidth: 56
+  gridHeight: 30
   isLookingPlayer: 0
+  randomRadius: 10
   intervalTime: 2
   bfs: {fileID: 8601028366406086830}
-  mover: {fileID: 7141710506590464757}
+  mover: {fileID: 5705765747017008336}
+--- !u!1 &3403761363433618206
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7395935392217640042}
+  - component: {fileID: 116882631479474948}
+  m_Layer: 0
+  m_Name: BombEnemyAnimator
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7395935392217640042
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3403761363433618206}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8978355835954833081}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &116882631479474948
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3403761363433618206}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c88e1e6c9de09e41a510a124744117d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  parentTransform: {fileID: 8978355835954833081}
+  enemyAnimator: {fileID: 5765785929314168039}
+  spriteRenderer: {fileID: 7588164404798942641}
+  MovingThreshold: 0.02
+  gunEnemyBase: {fileID: 2085414372001624422}
 --- !u!1 &4253691011417039525
 GameObject:
   m_ObjectHideFlags: 0
@@ -169,7 +242,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 9113810090792639872}
+  - {fileID: 8695677877507129695}
+  - {fileID: 2555588923425201676}
   m_Father: {fileID: 5491495428123781549}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &7910883599057158254
@@ -240,8 +314,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   searchTransform: {fileID: 304674661706272399}
-  radianMax: 70
-  searchDistance: 10
+  radianMax: 30
+  searchDistance: 8
 --- !u!1 &6681292141553163076
 GameObject:
   m_ObjectHideFlags: 0
@@ -297,10 +371,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8978355835954833081}
-  - component: {fileID: 7141710506590464757}
   - component: {fileID: 4174359518918419767}
   - component: {fileID: 2442411522463096541}
   - component: {fileID: 2085414372001624422}
+  - component: {fileID: 5705765747017008336}
   m_Layer: 0
   m_Name: BombEnemy
   m_TagString: GunEnemy
@@ -316,7 +390,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8504217177529498708}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 6, y: 1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -325,23 +399,9 @@ Transform:
   - {fileID: 5491495428123781549}
   - {fileID: 2036851756230715744}
   - {fileID: 8924460428466529964}
+  - {fileID: 7395935392217640042}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7141710506590464757
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8504217177529498708}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8c13bdde2f75f384185fda987f767661, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  moveSpeed: 2
-  tileSize: 1
-  rb2D: {fileID: 2442411522463096541}
 --- !u!61 &4174359518918419767
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -430,15 +490,33 @@ MonoBehaviour:
   gridManager: {fileID: 7748641355997422262}
   searchPlayer: {fileID: 7707595996867423903}
   intervalTime: 4
-  shootDamage: 100
+  shootDamage: 33
   shootInterval: 6
-  ballSpeed: 2
+  ballSpeed: 3
   bulletDistraction: 10
   bullet: {fileID: 0}
   bulletOutTransform: {fileID: 304674661706272399}
   shootTakeTime: 0.5
-  shootPointTransform: {fileID: 0}
-  vfx_GunShot: {fileID: 0}
+  shootPointTransform: {fileID: 304674661706272399}
+  vfx_GunShot: {fileID: 5227427171963689311}
+  gunShotSound: {fileID: 8300000, guid: ce7fd22b1bf6a1146af13cd60f770e06, type: 3}
+--- !u!114 &5705765747017008336
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8504217177529498708}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6219436967264b54995e620e44d54443, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  moveSpeed: 1
+  tileSize: 1
+  EnemyDistanceThreshold: 0.01
+  rb2D: {fileID: 2442411522463096541}
+  gunEnemyBase: {fileID: 2085414372001624422}
 --- !u!1 &9107466244746672273
 GameObject:
   m_ObjectHideFlags: 0
@@ -513,7 +591,7 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!1001 &7127947641764521328
+--- !u!1001 &4604378617916122876
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -565,13 +643,84 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4657195160655733435, guid: edc43427fdeb2614383de7c1ce610c9f, type: 3}
+      propertyPath: radius
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: edc43427fdeb2614383de7c1ce610c9f, type: 3}
---- !u!4 &9113810090792639872 stripped
+--- !u!4 &2555588923425201676 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2058513781790996720, guid: edc43427fdeb2614383de7c1ce610c9f, type: 3}
-  m_PrefabInstance: {fileID: 7127947641764521328}
+  m_PrefabInstance: {fileID: 4604378617916122876}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5786739066001118007
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 304674661706272399}
+    m_Modifications:
+    - target: {fileID: 1784883218005199464, guid: 08acbd9bb0573cd43ac9449d9623bffd, type: 3}
+      propertyPath: m_Name
+      value: VFX_Gun_Shoot
+      objectReference: {fileID: 0}
+    - target: {fileID: 2946445354462499432, guid: 08acbd9bb0573cd43ac9449d9623bffd, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2946445354462499432, guid: 08acbd9bb0573cd43ac9449d9623bffd, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2946445354462499432, guid: 08acbd9bb0573cd43ac9449d9623bffd, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.115869686
+      objectReference: {fileID: 0}
+    - target: {fileID: 2946445354462499432, guid: 08acbd9bb0573cd43ac9449d9623bffd, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 2946445354462499432, guid: 08acbd9bb0573cd43ac9449d9623bffd, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 2946445354462499432, guid: 08acbd9bb0573cd43ac9449d9623bffd, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2946445354462499432, guid: 08acbd9bb0573cd43ac9449d9623bffd, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2946445354462499432, guid: 08acbd9bb0573cd43ac9449d9623bffd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 2946445354462499432, guid: 08acbd9bb0573cd43ac9449d9623bffd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2946445354462499432, guid: 08acbd9bb0573cd43ac9449d9623bffd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 08acbd9bb0573cd43ac9449d9623bffd, type: 3}
+--- !u!1 &5227427171963689311 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1784883218005199464, guid: 08acbd9bb0573cd43ac9449d9623bffd, type: 3}
+  m_PrefabInstance: {fileID: 5786739066001118007}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &8695677877507129695 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2946445354462499432, guid: 08acbd9bb0573cd43ac9449d9623bffd, type: 3}
+  m_PrefabInstance: {fileID: 5786739066001118007}
   m_PrefabAsset: {fileID: 0}

@@ -3,6 +3,7 @@ using UnityEngine;
 public class TrapManager : MonoBehaviour
 {
     [SerializeField] TrapEnemyBase trapEnemyBase;
+    [SerializeField] TrapAnimator trapAnimator;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     // Update is called once per frame
@@ -11,8 +12,13 @@ public class TrapManager : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             trapEnemyBase.AddDamage(trapEnemyBase.trapDamage);
-            Destroy(this.gameObject);
-            trapEnemyBase.trapSettingAmount-=1;
+            trapAnimator.MakingTrapAnimation();
+            trapEnemyBase.trapSettingAmount -= 1;
         }
+    }
+
+    public void DestroyTrap()
+    {
+        Destroy(this.gameObject);
     }
 }
