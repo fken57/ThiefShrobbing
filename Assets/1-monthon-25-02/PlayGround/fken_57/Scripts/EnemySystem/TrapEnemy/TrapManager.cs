@@ -4,10 +4,8 @@ public class TrapManager : MonoBehaviour
 {
     [SerializeField] TrapEnemyBase trapEnemyBase;
     [SerializeField] TrapAnimator trapAnimator;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
 
-    // Update is called once per frame
-    void OnTriggerEnter2D(Collider2D other)
+    void OnTriggerEnter2D(Collider2D other) // CircleCollider2D を Collider2D に変更
     {
         if (other.CompareTag("Player"))
         {

@@ -6,6 +6,7 @@ public class HUDUI : MonoBehaviour
 {
     [SerializeField] TMP_Text PlayerHPText; // 変数名を変更して分かりやすく
     [SerializeField] TMP_Text PlayerScoreText; // 変数名を変更して分かりやすく
+    [SerializeField] TMP_Text PlayerWaveText; // 変数名を変更して分かりやすく
     [SerializeField] Slider healthSlider;
 
     // HPとスコアを更新するメソッド
@@ -28,15 +29,16 @@ public class HUDUI : MonoBehaviour
         // HPとスコアマネージャーから最新の情報を取得してUIを更新
         if (HPManager.Instance != null && ScoreManager.Instance != null)
         {
-            UpdateContent(HPManager.Instance.currentHP, ScoreManager.Instance.sumScore);
+            UpdateContent(HPManager.Instance.currentHP, ScoreManager.Instance.sumScore,DifficultyManager.Instance.currentDifficulty);
         }
     }
 
-        public void UpdateContent(int currentHealth, int score)
+        public void UpdateContent(int currentHealth, int score,int wave)
     {
         // テキスト表示を更新
         PlayerHPText.text = $"HP: {currentHealth}";
         PlayerScoreText.text = $"Score: {score}";
+        PlayerWaveText.text = $"Wave:{wave}/10";
         
         // スライダーの値を更新
         healthSlider.value = currentHealth;
