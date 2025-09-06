@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: floortile_white_0
   m_EditorClassIdentifier: 
   m_Sprite: {fileID: 1327734332520503039, guid: c92303e05ce77d54499a1e98e2109a4e, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.7647059, g: 0.7647059, b: 0.7647059, a: 1}
   m_Transform:
     e00: 1
     e01: 0
