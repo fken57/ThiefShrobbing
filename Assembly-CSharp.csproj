@@ -68,7 +68,6 @@
     <Compile Include="Assets\1-monthon-25-02\Scripts\MainAudio.cs" />
     <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\EnemySystem\EnemyBase\EnemyMover.cs" />
     <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\EnemySystem\TrapEnemy\TrapEnemyMover.cs" />
-    <Compile Include="Assets\1-monthon-25-02\PlayGround\atlas\atlas_scripts\AtlasUIControll.cs" />
     <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\TitleDiffculty.cs" />
     <Compile Include="Assets\1-monthon-25-02\Scripts\PlayerMoveController.cs" />
     <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\EnemySystem\HoldEnemyAnker\DestroyAnkerByLevel.cs" />
@@ -83,6 +82,7 @@
     <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\UIManager\UIManager.cs" />
     <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\UIManager\GameOverUI.cs" />
     <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\EnemySystem\HoldEnemy\HoldEnemyBase.cs" />
+    <Compile Include="Assets\1-monthon-25-02\PlayGround\atlas\atlas_scripts\AtlasSettingUI.cs" />
     <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\EnemySystem\EnemyBase\EnemyBaseUI.cs" />
     <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\EnemyInterface\IShootble.cs" />
     <Compile Include="Assets\1-monthon-25-02\PlayGround\aspara\scripts-aspara\ScoreManager.cs" />
@@ -96,6 +96,7 @@
     <Compile Include="Assets\1-monthon-25-02\PlayGround\Fujitake\Scripts\HUDUI.cs" />
     <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\BfsAISystem\GridManager.cs" />
     <Compile Include="Assets\1-monthon-25-02\PlayGround\aspara\scripts-aspara\TreasureContentUI.cs" />
+    <Compile Include="Assets\1-monthon-25-02\PlayGround\aspara\scripts-aspara\ShelfSpriteAutoSetter.cs" />
     <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\GameSystem\GameManager.cs" />
     <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\UIManager\EscUI.cs" />
     <Compile Include="Assets\1-monthon-25-02\PlayGround\fken_57\Scripts\EnemySystem\TrapEnemy\TrapAnimator.cs" />
