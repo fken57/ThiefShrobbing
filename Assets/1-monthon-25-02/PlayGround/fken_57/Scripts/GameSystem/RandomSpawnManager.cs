@@ -1,4 +1,6 @@
 using UnityEngine;
+using System.Collections;
+using System.Collections.Generic;
 
 public class RandomSpawnManager : MonoBehaviour
 {
@@ -35,8 +37,8 @@ public class RandomSpawnManager : MonoBehaviour
                 }
             }
             var mask = 1 << LayerMask.NameToLayer("Obstacle");
-            var levelGap = difficultyManager.currentDifficulty - lastDifficulty;
-            for (int i = 0; i < levelGap * spawnCountPerLevel; i++)
+            var SpawnGap = EnemyGenerateFunction(difficultyManager.currentDifficulty) - EnemyGenerateFunction(lastDifficulty);
+            for (int i = 0; i < SpawnGap; i++)
             {
                 Vector3 spawnPosition;
                 do
@@ -47,10 +49,20 @@ public class RandomSpawnManager : MonoBehaviour
                 } while (Vector3.Distance(spawnPosition, playerTransform.position) < spawnRadius && Physics2D.OverlapCircle(spawnPosition, 0.5f, mask) != null);
 
                 int randomIndex = Random.Range(0, enemyPrefabs.Length);
-                GameObject obj=Instantiate(enemyPrefabs[randomIndex], spawnPosition, Quaternion.identity);
+                GameObject obj = Instantiate(enemyPrefabs[randomIndex], spawnPosition, Quaternion.identity);
                 obj.SetActive(true);
             }
             lastDifficulty = difficultyManager.currentDifficulty;
         }
+    }
+
+    int EnemyGenerateFunction(int x)
+    {
+        if(x==0) 
+        {
+            return 0;
+        }
+        var y= TitleDifficulty.Instance.GetTitleDifficulty();
+        return Mathf.FloorToInt((y)*Mathf.Log(x,2))+3+x;
     }
 }

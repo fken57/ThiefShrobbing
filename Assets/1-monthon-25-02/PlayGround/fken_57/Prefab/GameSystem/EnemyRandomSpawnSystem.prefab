@@ -436,7 +436,8 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 8227982729548846615, guid: 5653101f18f08df4aba7dbfdbf677570, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -463,6 +464,10 @@ PrefabInstance:
       propertyPath: difficultyManager
       value: 
       objectReference: {fileID: 3202505865018451239}
+    - target: {fileID: 2772041146379539578, guid: 4fe4047dbd2c3bd4c830654f86f1c6b3, type: 3}
+      propertyPath: spawnCountPerLevel
+      value: 15
+      objectReference: {fileID: 0}
     - target: {fileID: 2772041146379539578, guid: 4fe4047dbd2c3bd4c830654f86f1c6b3, type: 3}
       propertyPath: 'enemyPrefabs.Array.data[0]'
       value: 
