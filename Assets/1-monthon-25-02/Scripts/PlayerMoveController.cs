@@ -7,9 +7,9 @@ public class PlayerMoveController : MonoBehaviour
     Rigidbody2D rb2d;
     InputAction walkAction;
     InputAction dashAction;
-    [SerializeField] float walkSpeed;
-    [SerializeField] float dashSpeed;
-    [SerializeField] float exhaustedSpeed;
+    public float walkSpeed = 3f;
+    public float dashSpeed = 5f;
+    public float exhaustedSpeed = 2f;
     PlayerStaminaController psc;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
