@@ -11,7 +11,7 @@ public class TitleDifficulty : MonoBehaviour
             return;
         }
         Instance = this;
-        titleDifficulty = 1;
+        titleDifficulty = 3;
         DontDestroyOnLoad(this.gameObject);
     }
 
