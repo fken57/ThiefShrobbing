@@ -465,6 +465,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 3202505865018451239}
     - target: {fileID: 2772041146379539578, guid: 4fe4047dbd2c3bd4c830654f86f1c6b3, type: 3}
+      propertyPath: spawnCountPerLevel
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 2772041146379539578, guid: 4fe4047dbd2c3bd4c830654f86f1c6b3, type: 3}
       propertyPath: 'enemyPrefabs.Array.data[0]'
       value: 
       objectReference: {fileID: 5846968550427502507}

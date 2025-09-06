@@ -7,9 +7,11 @@ public class HoldEnemyAnker : MonoBehaviour
     [SerializeField] GameObject vfx_CameraDetect;
     [SerializeField] AudioClip cameraDetectSound;
     [SerializeField] AudioClip OpeningDoorSound;
+    [SerializeField] float maxSpawnAmount = 3;
     public bool isDetectedByCamera = false;
     [SerializeField] float detectionInterval = 10f; // カメラの検出間隔
     private float detectionTimer = 10f;
+    private int spawnedCount = 0;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -21,7 +23,7 @@ public class HoldEnemyAnker : MonoBehaviour
     void Update()
     {
         detectionTimer += Time.deltaTime;
-        if (isDetectedByCamera)
+        if (isDetectedByCamera && spawnedCount < maxSpawnAmount)
         {
             if(detectionTimer >= detectionInterval)
             {
