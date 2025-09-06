@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public enum TreasureType { Common, UnCommon, Rare }
+public enum TreasureType { Other, Vegetable, Flesh }
 public class TreasureSpawnPoint : MonoBehaviour
 {
     public TreasureType type;

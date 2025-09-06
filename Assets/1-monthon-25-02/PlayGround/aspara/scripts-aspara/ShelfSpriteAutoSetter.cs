@@ -64,7 +64,7 @@ public class ShelfSpriteAutoSetter : MonoBehaviour
 
             // 条件に応じてスプライトを割り当て
 
-            if (tsp.type == TreasureType.Common)
+            if (tsp.type == TreasureType.Vegetable)
             {
                 if (!hasLeft && !hasRight)
                 {
@@ -106,6 +106,11 @@ public class ShelfSpriteAutoSetter : MonoBehaviour
                     {
                         r.sprite = vegetableRightFirst;
                     }
+                    else if (!hasUp && !hasDown)
+                    {
+                        int ri = Random.Range(0, vegetableDown.Length);
+                        r.sprite = vegetableDown[ri];
+                    }
                 }
                 else if (!hasUp && !hasDown)
                 {
@@ -113,7 +118,7 @@ public class ShelfSpriteAutoSetter : MonoBehaviour
                     r.sprite = vegetableDown[ri];
                 }
             }
-            else if (tsp.type == TreasureType.UnCommon)
+            else if (tsp.type == TreasureType.Other)
             {
                 if (!hasLeft)
                 {
@@ -140,7 +145,7 @@ public class ShelfSpriteAutoSetter : MonoBehaviour
                     }
                 }
             }
-            else if (tsp.type == TreasureType.Rare)
+            else if (tsp.type == TreasureType.Flesh)
             {
                 if (!hasLeft)
                 {

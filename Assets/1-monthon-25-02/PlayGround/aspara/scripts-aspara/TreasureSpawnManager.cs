@@ -1,5 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
+using Unity.Mathematics;
+using Unity.VisualScripting;
 
 public class TreasureSpawnManager : MonoBehaviour
 {
@@ -21,26 +23,26 @@ public class TreasureSpawnManager : MonoBehaviour
         treasurePoints = new List<TreasureSpawnPoint>();
         for (var i = 0; i < maxTreasureCount; i++)
         {
-            int randomInt = Random.Range(0, spawnPoints.Count);
-            if (spawnPoints[randomInt].type == TreasureType.Common)
+            int randomInt = UnityEngine.Random.Range(0, spawnPoints.Count);
+            if (spawnPoints[randomInt].type == TreasureType.Other)
             {
-                Instantiate(commonTreasure, spawnPoints[randomInt].transform.position, Quaternion.identity);
+                SummonOtherTreasure(spawnPoints[randomInt].transform.position);
                 //リストから外し、新たなリストに追加
                 treasurePoints.Add(spawnPoints[randomInt]);
                 spawnPoints.Remove(spawnPoints[randomInt]);
                 pxc.currentTreasureCount += 1;
             }
-            else if (spawnPoints[randomInt].type == TreasureType.UnCommon)
+            else if (spawnPoints[randomInt].type == TreasureType.Vegetable)
             {
-                Instantiate(unCommonTreasure, spawnPoints[randomInt].transform.position, Quaternion.identity);
+                SummonVegetableTreasure(spawnPoints[randomInt].transform.position);
                 //リストから外し、新たなリストに追加
                 treasurePoints.Add(spawnPoints[randomInt]);
                 spawnPoints.Remove(spawnPoints[randomInt]);
                 pxc.currentTreasureCount += 1;
             }
-            else if (spawnPoints[randomInt].type == TreasureType.Rare)
+            else if (spawnPoints[randomInt].type == TreasureType.Flesh)
             {
-                Instantiate(rareTreasure, spawnPoints[randomInt].transform.position, Quaternion.identity);
+                SummonFleshTreasure(spawnPoints[randomInt].transform.position);
                 //リストから外し、新たなリストに追加
                 treasurePoints.Add(spawnPoints[randomInt]);
                 spawnPoints.Remove(spawnPoints[randomInt]);
@@ -77,26 +79,26 @@ public class TreasureSpawnManager : MonoBehaviour
             if (pxc.currentTreasureCount < maxTreasureCount)
             {
                 //宝のスポーン処理
-                int randomInt = Random.Range(0, spawnPoints.Count);
-                if (spawnPoints[randomInt].type == TreasureType.Common)
+                int randomInt = UnityEngine.Random.Range(0, spawnPoints.Count);
+                if (spawnPoints[randomInt].type == TreasureType.Other)
                 {
-                    Instantiate(commonTreasure, spawnPoints[randomInt].transform.position, Quaternion.identity);
+                    SummonOtherTreasure(spawnPoints[randomInt].transform.position);
                     //リストから外し、新たなリストに追加
                     treasurePoints.Add(spawnPoints[randomInt]);
                     spawnPoints.Remove(spawnPoints[randomInt]);
                     pxc.currentTreasureCount += 1;
                 }
-                else if (spawnPoints[randomInt].type == TreasureType.UnCommon)
+                else if (spawnPoints[randomInt].type == TreasureType.Vegetable)
                 {
-                    Instantiate(unCommonTreasure, spawnPoints[randomInt].transform.position, Quaternion.identity);
+                    SummonVegetableTreasure(spawnPoints[randomInt].transform.position);
                     //リストから外し、新たなリストに追加
                     treasurePoints.Add(spawnPoints[randomInt]);
                     spawnPoints.Remove(spawnPoints[randomInt]);
                     pxc.currentTreasureCount += 1;
                 }
-                else if (spawnPoints[randomInt].type == TreasureType.Rare)
+                else if (spawnPoints[randomInt].type == TreasureType.Flesh)
                 {
-                    Instantiate(rareTreasure, spawnPoints[randomInt].transform.position, Quaternion.identity);
+                    SummonFleshTreasure(spawnPoints[randomInt].transform.position);
                     //リストから外し、新たなリストに追加
                     treasurePoints.Add(spawnPoints[randomInt]);
                     spawnPoints.Remove(spawnPoints[randomInt]);
@@ -106,5 +108,43 @@ public class TreasureSpawnManager : MonoBehaviour
             coolTime = waitTime;
         }
         pxc.lastTreasureCount = pxc.currentTreasureCount;//時間があれば絶対にこの二つをここで管理する方式に切り替える！
+    }
+    void SummonVegetableTreasure(Vector3 treasurePos)
+    {
+        float rf = UnityEngine.Random.value;
+        if (rf <= 0.5)//50％
+        {
+            var treasureObj = Instantiate(commonTreasure, treasurePos, Quaternion.identity);
+            var tb = treasureObj.GetComponent<TreasureBase>();
+            tb.SetVegetable();
+        }
+        else
+        {
+            var treasureObj = Instantiate(unCommonTreasure, treasurePos, Quaternion.identity);
+            var tb = treasureObj.GetComponent<TreasureBase>();
+            tb.SetVegetable();
+        }
+    }
+    void SummonOtherTreasure(Vector3 treasurePos)
+    {
+        float rf = UnityEngine.Random.value;
+        if (rf <= 0.8)//80％
+        {
+            var treasureObj = Instantiate(commonTreasure, treasurePos, Quaternion.identity);
+            var tb = treasureObj.GetComponent<TreasureBase>();
+            tb.SetOther();
+        }
+        else
+        {
+            var treasureObj = Instantiate(unCommonTreasure, treasurePos, Quaternion.identity);
+            var tb = treasureObj.GetComponent<TreasureBase>();
+            tb.SetOther();
+        }
+    }
+    void SummonFleshTreasure(Vector3 treasurePos)
+    {
+            var treasureObj = Instantiate(rareTreasure, treasurePos, Quaternion.identity);
+            var tb = treasureObj.GetComponent<TreasureBase>();
+            tb.SetFlesh();
     }
 }
