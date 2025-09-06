@@ -71,37 +71,39 @@ public class TreasureSpawnManager : MonoBehaviour
             {
                 treasurePoints.Remove(treasurePoint);//ここで今出ている宝リストから消す
             }
-            coolTime = waitTime;
         }
-        if (coolTime == 0 && pxc.currentTreasureCount < maxTreasureCount)
+        if (coolTime == 0)//waitTime秒に一回動く
         {
-            //宝のスポーン処理
-            int randomInt = Random.Range(0, spawnPoints.Count);
-            if (spawnPoints[randomInt].type == TreasureType.Common)
+            if (pxc.currentTreasureCount < maxTreasureCount)
             {
-                Instantiate(commonTreasure, spawnPoints[randomInt].transform.position, Quaternion.identity);
-                //リストから外し、新たなリストに追加
-                treasurePoints.Add(spawnPoints[randomInt]);
-                spawnPoints.Remove(spawnPoints[randomInt]);
-                pxc.currentTreasureCount += 1;
+                //宝のスポーン処理
+                int randomInt = Random.Range(0, spawnPoints.Count);
+                if (spawnPoints[randomInt].type == TreasureType.Common)
+                {
+                    Instantiate(commonTreasure, spawnPoints[randomInt].transform.position, Quaternion.identity);
+                    //リストから外し、新たなリストに追加
+                    treasurePoints.Add(spawnPoints[randomInt]);
+                    spawnPoints.Remove(spawnPoints[randomInt]);
+                    pxc.currentTreasureCount += 1;
+                }
+                else if (spawnPoints[randomInt].type == TreasureType.UnCommon)
+                {
+                    Instantiate(unCommonTreasure, spawnPoints[randomInt].transform.position, Quaternion.identity);
+                    //リストから外し、新たなリストに追加
+                    treasurePoints.Add(spawnPoints[randomInt]);
+                    spawnPoints.Remove(spawnPoints[randomInt]);
+                    pxc.currentTreasureCount += 1;
+                }
+                else if (spawnPoints[randomInt].type == TreasureType.Rare)
+                {
+                    Instantiate(rareTreasure, spawnPoints[randomInt].transform.position, Quaternion.identity);
+                    //リストから外し、新たなリストに追加
+                    treasurePoints.Add(spawnPoints[randomInt]);
+                    spawnPoints.Remove(spawnPoints[randomInt]);
+                    pxc.currentTreasureCount += 1;
+                }
             }
-            else if (spawnPoints[randomInt].type == TreasureType.UnCommon)
-            {
-                Instantiate(unCommonTreasure, spawnPoints[randomInt].transform.position, Quaternion.identity);
-                //リストから外し、新たなリストに追加
-                treasurePoints.Add(spawnPoints[randomInt]);
-                spawnPoints.Remove(spawnPoints[randomInt]);
-                pxc.currentTreasureCount += 1;
-            }
-            else if (spawnPoints[randomInt].type == TreasureType.Rare)
-            {
-                Instantiate(rareTreasure, spawnPoints[randomInt].transform.position, Quaternion.identity);
-                //リストから外し、新たなリストに追加
-                treasurePoints.Add(spawnPoints[randomInt]);
-                spawnPoints.Remove(spawnPoints[randomInt]);
-                pxc.currentTreasureCount += 1;
-            }
-            coolTime = waitTime;//宝が２個以上ない時は、ここにもクールタイムが欲しい
+            coolTime = waitTime;
         }
         pxc.lastTreasureCount = pxc.currentTreasureCount;//時間があれば絶対にこの二つをここで管理する方式に切り替える！
     }
