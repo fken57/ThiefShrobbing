@@ -21509,6 +21509,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: NormalRack
       objectReference: {fileID: 0}
+    - target: {fileID: 9030685871092112704, guid: e8cb93f125567264d9d4797dd6814437, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9030685871092112704, guid: e8cb93f125567264d9d4797dd6814437, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9030685871092112704, guid: e8cb93f125567264d9d4797dd6814437, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
