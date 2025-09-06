@@ -12,6 +12,19 @@ public class AudioManager : MonoBehaviour
     }
     AudioSource bgmAudioSource;
     AudioSource sfxAudioSource;
+    //BGMの音量
+    public float BgmVolume
+    {
+        get { return bgmAudioSource.volume; }
+        set { bgmAudioSource.volume = value; }
+    }
+
+    // 効果音の音量
+    public float SfxVolume
+    {
+        get { return sfxAudioSource.volume; }
+        set { sfxAudioSource.volume = value; }
+    }
     void Awake()
     {
         bgmAudioSource = gameObject.AddComponent<AudioSource>();

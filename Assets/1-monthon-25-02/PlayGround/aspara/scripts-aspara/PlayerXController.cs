@@ -31,6 +31,9 @@ public class PlayerXController : MonoBehaviour
     [SerializeField] GameObject treasureContent;
     public float hideCoolTime;
     public float CoolTime{ get; private set; }
+    public Vector3 CurrentTreasurePos{ get; private set; }
+    public int currentTreasureCount;
+    public int lastTreasureCount;
     void Start()
     {
         XAction = InputSystem.actions["Interact"];
@@ -77,7 +80,7 @@ public class PlayerXController : MonoBehaviour
         //長押しの処理
         if (currentTreasure != null && XAction.IsPressed())
         {
-            RequiredTime=currentTreasure.GetOpeningTime();//外部からの取得用
+            RequiredTime = currentTreasure.GetOpeningTime();//外部からの取得用
             StealTime += Time.deltaTime;
             Debug.Log(StealTime);
             //Treasureを盗む処理
@@ -103,10 +106,13 @@ public class PlayerXController : MonoBehaviour
                     Debug.Log("currentContent取得失敗");
                 }
                 Instantiate(treasureContent, CurrentContent.transform.position, Quaternion.identity);
+                //新たな宝をスポーンさせる処理に繋げる
+                CurrentTreasurePos = currentTreasure.transform.position;
+                currentTreasureCount -= 1;
                 Destroy(currentTreasure.gameObject);
                 StealTime = 0;
                 currentTreasure = null;
-                
+
                 //盗んだものを取得した時のSEをながす
                 AudioManager.Instance.PlaySfx(PlayerStealSE);
             }
