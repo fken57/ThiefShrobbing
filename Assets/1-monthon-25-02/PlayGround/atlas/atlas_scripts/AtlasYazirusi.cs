@@ -16,7 +16,8 @@ public class AtlasYazirusi : MonoBehaviour
 
     void Awake()
     {
-        yazirusiText.transform.position = new Vector3(880, 1220 - difficulty * 300, 0);
+        // transform.position の代わりに rectTransform.anchoredPosition を使用
+        yazirusiText.rectTransform.anchoredPosition = new Vector2(1000, 725 - (difficulty-1) * 150);
         walkAction = InputSystem.actions["Move"];
         atlasSettingUI = atlasSettingUIObject.GetComponent<AtlasSettingUI>();
     }
@@ -32,12 +33,14 @@ public class AtlasYazirusi : MonoBehaviour
                 if (y > 0 && difficulty > 1)
                 {
                     difficulty--;
-                    yazirusiText.transform.position = new Vector3(880, 1220 - difficulty * 300, 0);
+                    // transform.position の代わりに rectTransform.anchoredPosition を使用
+                    yazirusiText.rectTransform.anchoredPosition = new Vector2(1000, 725 - (difficulty-1) * 150);
                 }
                 else if (y < 0 && difficulty < 3)
                 {
                     difficulty++;
-                    yazirusiText.transform.position = new Vector3(880, 1220 - difficulty * 300, 0);
+                    // transform.position の代わりに rectTransform.anchoredPosition を使用
+                    yazirusiText.rectTransform.anchoredPosition = new Vector2(1000, 725 - (difficulty-1) * 150);
                 }
             }
         }
