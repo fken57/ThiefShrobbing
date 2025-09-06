@@ -186,7 +186,7 @@ PrefabInstance:
       objectReference: {fileID: 5921707856147911411}
     - target: {fileID: 3473146472826229858, guid: caee309308b191846b09c78ac4c27b46, type: 3}
       propertyPath: difficultyIncreaseInterval
-      value: 15
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 7690397199073941582, guid: caee309308b191846b09c78ac4c27b46, type: 3}
       propertyPath: m_LocalPosition.x
