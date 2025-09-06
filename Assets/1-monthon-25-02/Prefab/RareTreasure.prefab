@@ -181,7 +181,9 @@ MonoBehaviour:
   openingTime: 2.5
   value: 1500
   treasureUI: {fileID: 7985698659223880209}
-  treasureSprites:
+  vegetableSprites: []
+  otherSprites: []
+  fleshSprites:
   - {fileID: 8966945178157639174, guid: fa812f5ccb7aa465c97d14d6adf201f9, type: 3}
   - {fileID: 5662019336159870309, guid: c3b3ffc7dcd524ad993617baa2c20766, type: 3}
   - {fileID: 661398231147460652, guid: 820fe4ff8b98d499eb53e71a0b322fb7, type: 3}
@@ -338,7 +340,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 20
+  m_SortingOrder: 40
   m_TargetDisplay: 0
 --- !u!114 &2094975980980484439
 MonoBehaviour:
