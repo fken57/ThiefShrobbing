@@ -43,11 +43,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3034661123893593491, guid: b27a1f09601895049b2b4630f702e441, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 3034661123893593491, guid: b27a1f09601895049b2b4630f702e441, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1000
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 3034661123893593491, guid: b27a1f09601895049b2b4630f702e441, type: 3}
       propertyPath: m_LocalPosition.z
@@ -81,6 +81,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3245681646860241170, guid: b27a1f09601895049b2b4630f702e441, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 4489486365235013545, guid: b27a1f09601895049b2b4630f702e441, type: 3}
       propertyPath: trapEnemyBase
       value: 
@@ -88,6 +92,10 @@ PrefabInstance:
     - target: {fileID: 6263598816514822698, guid: b27a1f09601895049b2b4630f702e441, type: 3}
       propertyPath: m_Name
       value: Trap
+      objectReference: {fileID: 0}
+    - target: {fileID: 6263598816514822698, guid: b27a1f09601895049b2b4630f702e441, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7921731840117272219, guid: b27a1f09601895049b2b4630f702e441, type: 3}
       propertyPath: m_Sprite
