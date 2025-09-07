@@ -41,7 +41,7 @@ public class HPManager : MonoBehaviour
                 AudioSource.PlayClipAtPoint(gameOverSound, Camera.main.transform.position);
             }
         }
-        if (previousHP != currentHP)
+        if (previousHP > currentHP)
         {
             Debug.Log($"[DEBUG] HP changed: {previousHP} -> {currentHP}");
             previousHP = currentHP;
