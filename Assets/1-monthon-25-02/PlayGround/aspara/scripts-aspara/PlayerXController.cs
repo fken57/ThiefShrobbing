@@ -1,5 +1,7 @@
+#if UNITY_EDITOR
 using UnityEditor.Rendering.LookDev;
 using UnityEditor.Tilemaps;
+#endif
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -38,6 +40,9 @@ public class PlayerXController : MonoBehaviour
     private GameObject currentTrap = null;
     private float trapDestroyTime = 0;
     [SerializeField] float requiredTrapTime;
+    private float healCoolTime = 0;
+    [SerializeField] float requiredHealTime;
+    [SerializeField] int healAmount;
     void Start()
     {
         XAction = InputSystem.actions["Interact"];
@@ -172,6 +177,13 @@ public class PlayerXController : MonoBehaviour
         {
             //隠れ時間を加算
             HidingTime += Time.deltaTime;
+            //heal時間を加算
+            healCoolTime += Time.deltaTime;
+            if (healCoolTime >= requiredHealTime - 0.01)//0.01はHideableTime間にhealAmount/s回復できるような間隔調整
+            {
+                HPManager.Instance.currentHP = Mathf.Clamp(HPManager.Instance.currentHP + healAmount, 0, HPManager.Instance.maxHP);
+                healCoolTime = 0;
+            }
             //時間制限か隠れ中のX入力で隠れ解除、元の位置に戻す
             if (HidingTime >= HideableTime || XAction.WasPressedThisFrame())
             {
@@ -179,6 +191,7 @@ public class PlayerXController : MonoBehaviour
                 CoolTime = hideCoolTime;
                 isHiding = false;
                 HidingTime = 0;
+                healCoolTime = 0;
                 transform.position = HidePosition;
                 //物理演算を有効化
                 rb2d.simulated = true;

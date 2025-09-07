@@ -165,6 +165,8 @@ MonoBehaviour:
   currentTreasureCount: 0
   lastTreasureCount: 0
   requiredTrapTime: 0.5
+  requiredHealTime: 1
+  healAmount: 5
 --- !u!114 &4834078700071321136
 MonoBehaviour:
   m_ObjectHideFlags: 0
