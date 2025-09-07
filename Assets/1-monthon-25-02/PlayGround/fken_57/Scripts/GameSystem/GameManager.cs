@@ -57,11 +57,7 @@ public class GameManager : MonoBehaviour
 
     public void QuitGame()
     {
-#if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
-#else
-        Application.Quit();
-#endif
+        UnityEngine.SceneManagement.SceneManager.LoadScene("atlas_TitleScene");
     }
 
     public void TogglePause()

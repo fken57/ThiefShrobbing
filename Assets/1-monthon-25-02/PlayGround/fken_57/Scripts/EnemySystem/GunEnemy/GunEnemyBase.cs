@@ -1,5 +1,7 @@
 using UnityEngine;
 using System.Collections;
+using UnityEngine.InputSystem;
+
 public class GunEnemyBase : ChaseEnemyBase, IDamageble, IShootble
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -16,9 +18,15 @@ public class GunEnemyBase : ChaseEnemyBase, IDamageble, IShootble
 
     [SerializeField] float rapidFireInterval = 0.2f; // 連射の間隔
     private int rapidFireCount; // 連射の回
+    // 散弾の設定
+    [SerializeField] int shotgunPelletCount = 3;
+    [SerializeField] float shotgunSpreadAngle = 30f;
+    [SerializeField] float shotgunPelletInterval = 0.01f; // 散弾の各弾の発射間隔
+
     private Transform playerTransform;
     private float _Timer = 0f;
     public bool isGunEnemyShooting { get; private set; } = false;
+
     void Start()
     {
         rapidFireCount = TitleDifficulty.Instance.GetTitleDifficulty();
@@ -37,14 +45,20 @@ public class GunEnemyBase : ChaseEnemyBase, IDamageble, IShootble
                 if (bullet != null)
                 {
                     Debug.Log($"[DEBUG] {gameObject.name}: bullet is set. bullet name: {bullet.name}, bulletOutTransform: {(bulletOutTransform != null ? bulletOutTransform.name : "null")}");
+                    
                     if (rapidFireCount == 3)
                     {
-                        StartCoroutine(RapidFireCoroutine());
+                        StartCoroutine(RapidFireCoroutine(rapidFireCount));
+                    }
+                    else if (rapidFireCount == 4)
+                    {
+                        StartCoroutine(RapidFireCoroutine(rapidFireCount));
                     }
                     else
                     {
-                        LaunchGunfire(bullet);
+                        StartCoroutine(RapidFireCoroutine(1));
                     }
+                    
                     StartCoroutine(ShootIntervalCoroutine());
                 }
                 else
@@ -75,20 +89,20 @@ public class GunEnemyBase : ChaseEnemyBase, IDamageble, IShootble
         if (playerObject != null)
         {
             playerTransform = playerObject.transform;
+            Vector3 bulletDirection = (playerTransform.position - bulletOutTransform.position).normalized;
+            PrivateLaunchGunfire(obj, bulletDirection, 0f);
         }
         else
         {
             Debug.LogError("Playerオブジェクトが見つかりません。タグが正しく設定されているか確認してください。");
-            return;
         }
-
-        // プレイヤーから発射地点への方向ベクトルを計算
-        Vector3 bulletDirection = (playerTransform.position - bulletOutTransform.position).normalized;
-
-        // 銃弾の向きを発射方向と一致させるための回転を計算
-        // 2Dの場合、Vector3.up を基準に角度を計算し、Quaternion.EulerでZ軸を回転させる
-        float angle = Mathf.Atan2(bulletDirection.y, bulletDirection.x) * Mathf.Rad2Deg;
-        Quaternion rotation = Quaternion.Euler(new Vector3(0, 0, angle));
+    }
+    
+    private void PrivateLaunchGunfire(GameObject obj, Vector3 direction, float angleOffset)
+    {
+        float baseAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        float finalAngle = baseAngle + angleOffset;
+        Quaternion rotation = Quaternion.Euler(new Vector3(0, 0, finalAngle));
 
         GameObject shotObj = Instantiate(obj, bulletOutTransform.position, rotation);
         shotObj.SetActive(true);
@@ -97,26 +111,53 @@ public class GunEnemyBase : ChaseEnemyBase, IDamageble, IShootble
         var vfxGunShoot = Instantiate(vfx_GunShot, shootPointTransform.position, shootPointTransform.rotation);
         vfxGunShoot.SetActive(true);
         Destroy(vfxGunShoot, 1f);
-        // プレイヤーの方向に向けて銃弾を飛ばす
-        shotObj.GetComponent<Rigidbody2D>().linearVelocity = bulletDirection * ballSpeed;
+
+        Vector3 newDirection = Quaternion.Euler(0, 0, angleOffset) * direction;
+        shotObj.GetComponent<Rigidbody2D>().linearVelocity = newDirection * ballSpeed;
     }
 
-    IEnumerator RapidFireCoroutine()
+    IEnumerator RapidFireCoroutine(int count)
     {
-        for (int i = 0; i < rapidFireCount; i++)
+        for (int i = 0; i < count; i++)
         {
-            LaunchGunfire(bullet);
+            // まずはプレイヤーの方向を確実に取得
+            GameObject playerObject = GameObject.FindWithTag("Player");
+            if (playerObject == null)
+            {
+                Debug.LogError("Playerオブジェクトが見つからなかったため、コルーチンを中断します。");
+                yield break; // プレイヤーが見つからない場合は処理を終了
+            }
+            Vector3 playerDirection = (playerObject.transform.position - bulletOutTransform.position).normalized;
+
+            if (count == 4)
+            {
+                // 散弾銃モード
+                float startAngle = -shotgunSpreadAngle / 2f;
+                for (int j = 0; j < shotgunPelletCount; j++)
+                {
+                    float angleOffset = startAngle + (shotgunSpreadAngle / (shotgunPelletCount - 1)) * j;
+                    PrivateLaunchGunfire(bullet, playerDirection, angleOffset);
+                    yield return new WaitForSeconds(shotgunPelletInterval);
+                }
+            }
+            else
+            {
+                // 通常の連射モード
+                PrivateLaunchGunfire(bullet, playerDirection, 0f); // Privateメソッドを呼び出し
+            }
             yield return new WaitForSeconds(rapidFireInterval);
         }
     }
+
     IEnumerator ShootIntervalCoroutine()
     {
         isGunEnemyShooting = true;
-        for (int i = 0; i < rapidFireCount; i++)
-        {
-            yield return new WaitForSeconds(rapidFireInterval);
-        }
-        yield return new WaitForSeconds(shootTakeTime);
+        
+        float totalRapidFireTime = (rapidFireCount == 4)
+            ? (rapidFireCount - 1) * rapidFireInterval + (shotgunPelletCount - 1) * shotgunPelletInterval
+            : (rapidFireCount - 1) * rapidFireInterval;
+            
+        yield return new WaitForSeconds(totalRapidFireTime + shootTakeTime);
         isGunEnemyShooting = false;
     }
 }

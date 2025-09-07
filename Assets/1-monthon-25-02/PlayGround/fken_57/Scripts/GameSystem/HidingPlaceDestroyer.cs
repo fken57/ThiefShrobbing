@@ -15,7 +15,7 @@ public class HidingPlaceDestroyer : MonoBehaviour
         {
             return;
         }
-        for (int i = 0; i < maxHidingPlaces / (4 - x); i++)
+        for (int i = 0; i < maxHidingPlaces / (5 - x); i++)
         {
             int randomIndex = Random.Range(0, hidingPlaces.Length);
             Destroy(hidingPlaces[randomIndex]);
