@@ -11,6 +11,7 @@ public class AtlasSettingUI : MonoBehaviour
     [SerializeField] private GameObject settingUI4;
     [SerializeField] private GameObject settingUI5;
     [SerializeField] private GameObject settingUI6;
+    [SerializeField] private GameObject settingUI7; 
     [SerializeField] private Slider bgmSlider;
     [SerializeField] private Slider sfxSlider;
 

@@ -38,7 +38,7 @@ public class AtlasYazirusi : MonoBehaviour
                     // transform.position の代わりに rectTransform.anchoredPosition を使用
                     yazirusiText.rectTransform.anchoredPosition = new Vector2(1000, 725 - (difficulty - 1) * 150);
                 }
-                else if (y < 0 && difficulty < 3)
+                else if (y < 0 && difficulty < 4)
                 {
                     difficulty++;
                     // transform.position の代わりに rectTransform.anchoredPosition を使用

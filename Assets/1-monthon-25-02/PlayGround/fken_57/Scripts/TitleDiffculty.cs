@@ -27,10 +27,11 @@ public class TitleDifficulty : MonoBehaviour
     {
         return titleDifficulty;
     }
-    
+
     public void SetTitleDifficulty(int difficulty)
     {
         titleDifficulty = difficulty;
+        Debug.Log("難易度" + titleDifficulty);
     }
 
 }
