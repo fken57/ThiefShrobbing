@@ -1,5 +1,7 @@
 using Unity.VisualScripting;
+#if UNITY_EDITOR
 using UnityEditor.Rendering.LookDev;
+#endif
 using UnityEngine;
 
 public class ScoreManager : MonoBehaviour
