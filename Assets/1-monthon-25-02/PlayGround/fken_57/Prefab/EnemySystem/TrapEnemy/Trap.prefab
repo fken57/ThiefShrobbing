@@ -121,7 +121,7 @@ GameObject:
   - component: {fileID: 3034661123893593491}
   - component: {fileID: 1093834631879879168}
   - component: {fileID: 4489486365235013545}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Trap
   m_TagString: Untagged
   m_Icon: {fileID: 0}

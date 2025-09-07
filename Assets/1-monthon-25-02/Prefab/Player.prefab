@@ -127,6 +127,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8068070364994362be67af3d62878f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  walkSpeed: 3
+  dashSpeed: 5
+  exhaustedSpeed: 2
 --- !u!114 &9222176428337181448
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -158,6 +161,8 @@ MonoBehaviour:
   hideVFX: {fileID: 6533957663979417943, guid: a6263fc4849eb4aeaa62f7dd9d36d373, type: 3}
   treasureContent: {fileID: 1305957118450782923, guid: 0faad414d4f284d5a9f36750428a0229, type: 3}
   hideCoolTime: 10
+  currentTreasureCount: 0
+  lastTreasureCount: 0
 --- !u!114 &4834078700071321136
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -620,7 +625,7 @@ Transform:
   m_GameObject: {fileID: 3387931799344990516}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.45, y: 0.6, z: 0}
+  m_LocalPosition: {x: -0.45, y: 0.8, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -916,7 +921,7 @@ Transform:
   m_GameObject: {fileID: 7296400205449759777}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.45, y: 0.6, z: 0}
+  m_LocalPosition: {x: 0.45, y: 0.8, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1089,3 +1094,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ecf971b3b403e438c9496de4275affee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  upPos: {x: 0, y: 0.7, z: 0}
+  normalPos: {x: 0, y: 0.5, z: 0}
+  downPos: {x: 0, y: 0.3, z: 0}
