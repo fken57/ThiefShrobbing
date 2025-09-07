@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using System;
+using Unity.VisualScripting;
 
 public class PlayerXController : MonoBehaviour
 {
@@ -51,6 +52,7 @@ public class PlayerXController : MonoBehaviour
     {
         if (!GameManager.Instance.isGameOver)
         {
+            lastTreasure = currentTreasure;//前フレームの宝を代入
             DecideXTarget();
             StealTreasure();
             PlayerHide();
@@ -61,7 +63,7 @@ public class PlayerXController : MonoBehaviour
     }
     void StealTreasure()
     {
-        lastTreasure = currentTreasure;//前フレームの宝を代入
+        //currentTreasure = GetCurrentTreasure();
         if (currentTreasure != lastTreasure)//宝の更新発生
         {
             if (currentTreasure != null && lastTreasure != null)//判定している宝の変更
