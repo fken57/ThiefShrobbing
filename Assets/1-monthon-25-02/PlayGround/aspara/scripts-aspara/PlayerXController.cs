@@ -26,14 +26,17 @@ public class PlayerXController : MonoBehaviour
     [SerializeField] AudioClip PlayerStealSE;
     [SerializeField] GameObject stealVFX;
     [SerializeField] GameObject hideVFX;
-    public float RequiredTime{ get; private set; }//外部からの取得用
-    public GameObject CurrentContent{ get; private set; }
+    public float RequiredTime { get; private set; }//外部からの取得用
+    public GameObject CurrentContent { get; private set; }
     [SerializeField] GameObject treasureContent;
     public float hideCoolTime;
-    public float CoolTime{ get; private set; }
-    public Vector3 CurrentTreasurePos{ get; private set; }
+    public float CoolTime { get; private set; }
+    public Vector3 CurrentTreasurePos { get; private set; }
     public int currentTreasureCount;
     public int lastTreasureCount;
+    private GameObject currentTrap = null;
+    private float trapDestroyTime = 0;
+    [SerializeField] float requiredTrapTime;
     void Start()
     {
         XAction = InputSystem.actions["Interact"];
@@ -48,16 +51,17 @@ public class PlayerXController : MonoBehaviour
     {
         if (!GameManager.Instance.isGameOver)
         {
+            DecideXTarget();
             StealTreasure();
             PlayerHide();
             Exit();
             IsXAvaliable();
+            DestroyTrap();
         }
     }
     void StealTreasure()
     {
         lastTreasure = currentTreasure;//前フレームの宝を代入
-        currentTreasure = GetCurrentTreasure();//currentTreasureの更新
         if (currentTreasure != lastTreasure)//宝の更新発生
         {
             if (currentTreasure != null && lastTreasure != null)//判定している宝の変更
@@ -138,7 +142,7 @@ public class PlayerXController : MonoBehaviour
     }
     void PlayerHide()
     {
-        HideSpace = GetHideSpace();
+        //HideSpace = GetHideSpace();
         //隠れる処理。隠れるボタンと盗むボタンは同じなのでstealActionになってます>>stealActionからXActionに名称変更
         if (HideSpace != null && XAction.WasPressedThisFrame() && CoolTime == 0)
         {
@@ -201,7 +205,7 @@ public class PlayerXController : MonoBehaviour
     }
     void Exit()
     {
-        ExitObject = GetExitObject();
+        //ExitObject = GetExitObject();
         if (ExitObject != null && XAction.WasPressedThisFrame())
         {
             Debug.Log("脱出処理を実行します");
@@ -234,13 +238,71 @@ public class PlayerXController : MonoBehaviour
     }
     public bool IsXAvaliable()
     {
-        if (currentTreasure != null || HideSpace != null || ExitObject != null)
+        if (currentTreasure != null || HideSpace != null || ExitObject != null || currentTrap != null)
         {
             return true;
         }
         else
         {
             return false;
+        }
+    }
+    void DestroyTrap()
+    {
+        //currentTrap = GetcurrentTrap();
+        if (currentTrap != null && XAction.IsPressed())
+        {
+            Debug.Log("trap");
+            trapDestroyTime += Time.deltaTime;
+            if (trapDestroyTime >= requiredTrapTime)
+            {
+                Destroy(currentTrap);
+                currentTrap = null;
+                trapDestroyTime = 0;
+            }
+        }
+        else
+        {
+            trapDestroyTime = 0;
+        }
+    }
+    GameObject GetcurrentTrap()
+    {
+        var mask = 1 << LayerMask.NameToLayer("Trap");
+        foreach (var checker in XCheckers)
+        {
+            var collider = Physics2D.OverlapPoint(checker.position, mask);
+            if (collider != null)
+            {
+                return collider.gameObject;
+            }
+        }
+        return null;
+    }
+    void DecideXTarget()
+    {
+        if (GetExitObject() != null)
+        {
+            ExitObject = GetExitObject();
+        }
+        else if (GetcurrentTrap() != null)
+        {
+            currentTrap = GetcurrentTrap();
+        }
+        else if (GetCurrentTreasure() != null)
+        {
+            currentTreasure = GetCurrentTreasure();
+        }
+        else if (GetHideSpace() != null)
+        {
+            HideSpace = GetHideSpace();
+        }
+        else
+        {
+            ExitObject = GetExitObject();
+            currentTrap = GetcurrentTrap();
+            currentTreasure = GetCurrentTreasure();
+            HideSpace = GetHideSpace();
         }
     }
 }
