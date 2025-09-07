@@ -57,5 +57,10 @@ public class AtlasYazirusi : MonoBehaviour
                 AudioSource.PlayClipAtPoint(selectSound, Camera.main.transform.position);
             }
         }
+
+        if (Input.GetKeyDown(KeyCode.E))
+        {
+            SceneManager.LoadScene("atlas_explanation");
+        }
     }
 }

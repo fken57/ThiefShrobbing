@@ -20,6 +20,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/1-monthon-25-02/Scenes/atlas_choosing.unity
     guid: 0690df8c7a33efe4083f657b38207b38
+  - enabled: 1
+    path: Assets/1-monthon-25-02/PlayGround/atlas/atlas_explanation.unity
+    guid: d65b2857d886952438e42674dcdb7ba3
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
